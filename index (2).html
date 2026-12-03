@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡La asombrosa empatía digital!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1f1236; --texto:#3d3350; --fondo:#fff3ee; --papel:#ffffff;
+  --rojo-oscuro:#a8111c; --rojo:#d6252b; --azul:#2a5bd7; --sol:#ffc933; --verde:#12a37f; --rosa:#ff5d8f;
+  --linea:#f0d9d2; --radio:14px;
+  --titulos:"Bricolage Grotesque",system-ui,"Segoe UI",sans-serif;
+  --cuerpo:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--cuerpo);font-size:1.0625rem;line-height:1.7}
+h1,h2,h3{font-family:var(--titulos);color:var(--tinta);line-height:1.15;margin:0}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.oculto{display:none!important}
+
+/* Barra superior con toldo de circo */
+.barra{position:sticky;top:0;z-index:5;background:var(--rojo);color:#fff;padding:12px 20px;margin-bottom:22px}
+.barra::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;border-bottom:4px solid var(--sol);background:repeating-linear-gradient(90deg,var(--rojo) 0 34px,#fff 34px 68px)}
+.barra-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{font-family:var(--titulos);font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.marca .estrella{color:var(--sol);font-size:1.3rem;line-height:1}
+.pasos{display:flex;gap:8px;align-items:center;font-size:.85rem;color:#ffe0dc}
+.pasos span{width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.pasos span.on{background:var(--sol)}
+.pasos b{font-weight:400;margin-left:6px}
+
+main{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+section{animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:17px 34px;font-size:1.1rem;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(3px)}
+.btn-1{background:var(--rojo);color:#fff;box-shadow:0 4px 0 var(--rojo-oscuro)}
+.btn-1:hover{background:#e32d34}
+.btn-1:active{box-shadow:0 1px 0 var(--rojo-oscuro)}
+.btn-2{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta),0 4px 0 var(--tinta)}
+.btn-2:hover{background:#fff7d6}
+.btn-2:active{box-shadow:inset 0 0 0 2px var(--tinta),0 1px 0 var(--tinta)}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+/* Bienvenida */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:40px 0 24px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em;color:var(--rojo-oscuro)}
+.hero .sub{font-size:1.25rem;color:var(--tinta);margin:18px 0 22px;max-width:30em}
+.hero .texto{max-width:36em}
+.lema{font-weight:700;color:var(--tinta);font-size:1.1rem;background:linear-gradient(transparent 62%,var(--sol) 62%)}
+.boleto{position:relative;background:var(--rojo);color:#fff;border-radius:18px;padding:30px 28px;max-width:360px;margin:0 auto;transform:rotate(3deg);box-shadow:8px 8px 0 var(--tinta)}
+.boleto::before,.boleto::after{content:"";position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--fondo)}
+.boleto::before{left:-13px}.boleto::after{right:-13px}
+.boleto .b-e{color:var(--sol);font-size:2rem;line-height:1;margin:0 0 6px}
+.boleto .b-t{font-weight:700;color:#ffe0dc;margin:0}
+.boleto .b-n{font-family:var(--titulos);font-weight:800;font-size:1.7rem;line-height:1.15;margin:4px 0 22px}
+.boleto ul{list-style:none;margin:0;padding:22px 0 0;border-top:3px dashed rgba(255,255,255,.55)}
+.boleto li{margin-bottom:6px;font-weight:700}
+.boleto li::before{content:"★";color:var(--sol);margin-right:10px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.tres>div{background:var(--papel);border-radius:var(--radio);padding:20px 22px;border-top:7px solid var(--rojo)}
+.tres>div:nth-child(2){border-color:var(--azul)}
+.tres>div:nth-child(3){border-color:var(--sol)}
+.tres h3{font-size:1.15rem;margin-bottom:6px}
+.tres p{margin:0;font-size:.98rem}
+
+/* Presentación */
+.cab{padding:30px 0 12px;max-width:44em}
+.cab h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;color:var(--rojo-oscuro)}
+.cab p{margin-top:12px}
+.intro{background:var(--papel);border-radius:var(--radio);padding:28px 30px;margin:20px 0 34px;border-left:8px solid var(--rojo)}
+.intro h3{font-size:1.4rem;margin-bottom:14px}
+.intro p:last-child{margin:0}
+.intro p{max-width:46em}
+.info h3{font-size:1.4rem;margin:0 0 14px}
+details{background:var(--papel);border:2px solid var(--linea);border-radius:var(--radio);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--titulos);font-weight:600;font-size:1.1rem;color:var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--rojo);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open]{border-color:var(--rojo)}
+.cuerpo{padding:0 22px 20px;max-width:48em}
+.cuerpo p:last-child,.cuerpo ul{margin-bottom:0}
+.cuerpo ul{padding-left:1.2em}
+.cuerpo li{margin-bottom:.55em}
+.aviso{background:var(--tinta);color:#ece6f7;border-radius:var(--radio);padding:20px 24px;margin-top:24px}
+.aviso strong{color:var(--sol)}
+
+/* Unidades */
+.lista{list-style:none;margin:28px 0 0;padding:0}
+.lista li{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:20px 22px;margin-bottom:12px;background:var(--papel);border-radius:var(--radio);border-left:8px solid var(--rojo)}
+.lista li:nth-child(2){border-color:var(--azul)}.lista li:nth-child(3){border-color:var(--sol)}
+.lista li:nth-child(4){border-color:var(--verde)}.lista li:nth-child(5){border-color:var(--rosa)}
+.num{font-family:var(--titulos);font-weight:800;font-size:2.6rem;color:var(--rojo);line-height:1}
+.lista li:nth-child(2) .num{color:var(--azul)}.lista li:nth-child(3) .num{color:#c98a00}
+.lista li:nth-child(4) .num{color:var(--verde)}.lista li:nth-child(5) .num{color:#e0306e}
+.lista h3{font-size:1.35rem}
+.lista .lema2{font-weight:700;color:var(--rojo-oscuro);margin:2px 0 4px}
+.lista p{margin:0;font-size:.98rem}
+.pronto{font-size:.85rem;color:#6a5a74;border:2px dashed #cdbcc4;border-radius:999px;padding:6px 14px;white-space:nowrap}
+
+footer{text-align:center;color:#6a5a74;font-size:.9rem;padding:0 20px 34px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:24px;gap:34px}
+  .boleto{transform:rotate(1.5deg);max-width:100%}
+  .tres{grid-template-columns:1fr}
+  .intro{padding:22px 20px}
+  .lista li{grid-template-columns:44px 1fr;gap:12px;padding:18px}
+  .lista .pronto{grid-column:2;justify-self:start}
+  .num{font-size:2rem}
+  .pasos b{display:none}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Menú fijo */
+.menu{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.menu button{font:inherit;font-weight:700;font-size:.95rem;color:#fff;background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.menu button:hover{background:rgba(255,255,255,.2)}
+.menu button[aria-current="page"]{background:#fff;color:var(--rojo-oscuro)}
+.menu .cuenta{background:var(--sol);color:var(--tinta);margin-left:8px}
+.menu .cuenta:hover{background:#ffd861}
+.menu .cuenta[aria-current="page"]{background:var(--sol);box-shadow:0 0 0 3px #fff}
+/* Cuenta */
+.caja{background:var(--papel);border-radius:var(--radio);padding:26px;max-width:480px;border-top:7px solid var(--rojo)}
+.pestanas{display:flex;gap:8px;margin-bottom:22px}
+.pestanas button{flex:1;font:inherit;font-weight:700;padding:12px;border:2px solid var(--linea);background:#fff;border-radius:10px;cursor:pointer;color:var(--tinta)}
+.pestanas button[aria-selected="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+label{display:block;font-weight:700;color:var(--tinta);margin-bottom:16px}
+input{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;border:2px solid #d9c9cf;border-radius:10px}
+input:focus{border-color:var(--azul);outline:0}
+@media (max-width:760px){
+  .barra-in{flex-direction:column;align-items:flex-start;gap:10px}
+  .menu{width:100%}
+  .menu button{padding:8px 12px;font-size:.9rem}
+  .menu .cuenta{margin-left:auto}
+}
+
+/* Unidad 1 */
+.u-cab{background:var(--rojo);color:#fff;border-radius:var(--radio);padding:26px 28px;margin:6px 0 18px}
+.u-cab h2{color:#fff;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800}
+.u-cab p{margin:6px 0 0;color:#ffe9e6;font-weight:700}
+.u-barra{height:10px;background:#f0d9d2;border-radius:6px;overflow:hidden}
+.u-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rojo),var(--sol));transition:width .5s}
+.u-prog{font-size:.9rem;color:#6a5a74;margin:6px 0 20px}
+.u-grid{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start}
+.u-nav{position:sticky;top:110px;display:flex;flex-direction:column;gap:6px}
+.u-nav button{font:inherit;text-align:left;font-weight:700;color:var(--tinta);background:#fff;border:2px solid var(--linea);border-radius:12px;padding:11px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.u-nav button:hover{border-color:var(--azul)}
+.u-nav button[aria-current="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.u-nav b{font-size:.8rem;background:var(--sol);color:var(--tinta);border-radius:999px;padding:1px 9px;align-self:center;white-space:nowrap}
+.u-main{min-width:0}
+.u-main h3{font-size:1.5rem;margin:6px 0 12px}
+.u-main h4{font-family:var(--titulos);color:var(--rojo-oscuro);margin:22px 0 8px;font-size:1.15rem}
+.u-main ul,.u-main ol{padding-left:1.2em;margin:0 0 1em}
+.u-main li{margin-bottom:.5em}
+.u-texto{max-width:46em}
+.ejemplo{background:#fff;border-left:6px solid var(--azul);border-radius:10px;padding:14px 18px;margin:16px 0}
+.act{background:#fff;border-radius:var(--radio);border-top:7px solid var(--sol);padding:24px;margin-top:34px}
+.act h3{margin-top:0}
+.preg{border:0;padding:0;margin:0 0 26px;min-width:0}
+.preg legend{font-weight:700;color:var(--tinta);padding:0;margin-bottom:10px}
+.preg legend small{display:block;font-weight:400;color:#6a5a74}
+.opc{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linea);border-radius:12px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-weight:400;color:var(--texto)}
+.opc:hover{border-color:var(--azul)}
+.opc input{display:inline-block;width:20px;height:20px;padding:0;margin:3px 0 0;flex:none;accent-color:var(--rojo)}
+.opc.ok{border-color:var(--verde);background:#e9f8f3}
+.opc.mal{border-color:var(--rojo);background:#fdecec}
+.fb{margin:10px 0 0;padding:12px 16px;border-radius:10px;font-size:.98rem}
+.fb.ok{background:#e9f8f3}.fb.mal{background:#fdecec}
+.res{background:var(--tinta);color:#fff;border-radius:var(--radio);padding:22px 24px;margin-top:14px}
+.res .pts{font-family:var(--titulos);font-weight:800;font-size:2.6rem;color:var(--sol);line-height:1.1}
+.res p{margin:6px 0 0}
+.res .btn{margin-top:14px}
+.u-pie{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.filas{list-style:none;padding:0!important}
+.filas li{display:flex;justify-content:space-between;gap:12px;background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:8px;border-left:6px solid var(--sol)}
+.lista .entrar{padding:11px 22px;font-size:1rem}
+@media (max-width:760px){
+  .u-grid{grid-template-columns:1fr}
+  .u-nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .u-nav button{white-space:nowrap}
+  .lista .entrar{grid-column:2;justify-self:start;width:auto}
+  .act{padding:18px}
+}
+.pausa{background:#fff7d6;border-left:6px solid var(--sol);border-radius:10px;padding:14px 18px;margin:16px 0}
+.refs{padding-left:1.2em}.refs li{margin-bottom:.9em;word-break:break-word}.refs a{color:var(--azul)}
+
+select{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;border:2px solid #d9c9cf;border-radius:10px;background:#fff;color:var(--texto)}
+#diploma{margin:26px auto 0;max-width:900px}
+.d-borde{background:#fff;border:10px double var(--rojo-oscuro);outline:4px solid var(--sol);outline-offset:-24px;padding:44px 30px;text-align:center}
+.d-borde p{margin:0}
+.d-estrella{color:var(--rojo);font-size:2.2rem;line-height:1}
+.d-sup{font-family:var(--titulos);font-weight:800;color:var(--rojo-oscuro);font-size:clamp(1.3rem,3.5vw,2rem);margin-top:6px!important}
+.d-otorga{margin-top:22px!important;color:#6a5a74}
+.d-nombre{font-family:var(--titulos);font-weight:800;color:var(--tinta);font-size:clamp(1.8rem,5.5vw,3.2rem);line-height:1.15;margin:8px 0 14px!important;padding:0 10px 8px;border-bottom:3px solid var(--sol);display:inline-block;max-width:100%;word-break:break-word}
+.d-curso{font-family:var(--titulos);font-weight:800;color:var(--rojo);font-size:clamp(1.3rem,3.6vw,2.1rem);margin-top:4px!important}
+.d-fecha{margin-top:20px!important;color:#6a5a74}
+.d-docentes{margin:30px auto 0;max-width:640px;font-size:.95rem;color:var(--tinta);line-height:1.6}
+.d-aviso{margin-top:18px!important;font-size:.82rem;font-style:italic;color:#6a5a74}
+.menu .cuenta{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media print{
+  @page{size:landscape;margin:10mm}
+  body{background:#fff}
+  body>*:not(main){display:none!important}
+  main{padding:0;max-width:none}
+  main>section:not(#certificado){display:none!important}
+  #certificado>*:not(#diploma){display:none!important}
+  #diploma{margin:0;max-width:none}
+  .d-borde{padding:50px 30px}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <div class="marca"><span class="estrella" aria-hidden="true">★</span>La asombrosa empatía digital</div>
+    <nav class="menu" aria-label="Menú principal">
+      <button data-ir="bienvenida" aria-current="page" onclick="ir('bienvenida')">Inicio</button>
+      <button data-ir="presentacion" onclick="ir('presentacion')">El curso</button>
+      <button data-ir="unidades" onclick="ir('unidades')">Unidades</button>
+      <button data-ir="certificado" onclick="ir('certificado')">Certificado</button>
+      <button data-ir="cuenta" class="cuenta" onclick="ir('cuenta')">Crear perfil</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. BIENVENIDA -->
+<section id="bienvenida">
+  <div class="hero">
+    <div>
+      <h1 tabindex="-1">¡La asombrosa empatía digital!</h1>
+      <p class="sub">Un recorrido para conocernos, comprender a los demás y aprender a convivir mejor.</p>
+      <p class="texto">Hola a todos, nos da mucho gusto tenerlos por aquí. En este pequeño curso en línea vamos a emprender un recorrido muy especial para conocer un poquito más sobre la empatía y descubrir por qué es tan importante en nuestra vida diaria.</p>
+      <p><span class="lema">¡Cada pequeña acción puede hacer una diferencia!</span></p>
+      <div class="acciones">
+        <button class="btn btn-1" onclick="ir('presentacion')">¡Estoy listo para comenzar! →</button>
+      </div>
+    </div>
+    <div class="boleto"><p class="b-e" aria-hidden="true">★</p><p class="b-t">Boleto de entrada</p><p class="b-n">La asombrosa empatía digital</p><ul><li>5 unidades</li><li>Actividades para reflexionar</li><li>A tu propio ritmo</li></ul></div>
+  </div>
+  <div class="tres">
+    <div><h3>Lo que sentimos</h3><p>Entendernos mejor a nosotros mismos y lo que necesitamos.</p></div>
+    <div><h3>Lo que sienten otros</h3><p>Escuchar y comprender a los demás, también en redes y en línea.</p></div>
+    <div><h3>Lo que hacemos</h3><p>Cuidar a las personas, a los seres vivos y al mundo que nos rodea.</p></div>
+  </div>
+</section>
+
+<!-- 2. PRESENTACIÓN -->
+<section id="presentacion" class="oculto">
+  <div class="cab">
+    <h2 tabindex="-1">Conoce nuestro curso</h2>
+    <p>Antes de comenzar las unidades, conoce qué aprenderás, cuál es el propósito del curso y cómo podrás aplicarlo en tu vida cotidiana.</p>
+  </div>
+
+  <div class="intro">
+    <h3>Introducción</h3>
+    <p>La empatía es una habilidad que nos permite reconocer lo que sentimos, comprender las experiencias de otras personas y reflexionar sobre la manera en que nuestras acciones pueden influir en los demás. Desarrollarla contribuye a establecer relaciones respetuosas, comunicarnos de forma adecuada y resolver conflictos de manera pacífica.</p>
+    <p>En la actualidad, la convivencia también ocurre en entornos digitales, como las redes sociales, los videojuegos y las plataformas de comunicación. Por ello, es importante aprender a expresarnos con respeto, reconocer las consecuencias de nuestros mensajes y considerar los sentimientos de quienes interactúan con nosotros.</p>
+    <p>Asimismo, la empatía puede extenderse al cuidado de los animales, el respeto por los seres vivos y la responsabilidad hacia el medioambiente. A través de este curso se trabajarán situaciones cotidianas, preguntas de reflexión y actividades prácticas que permitirán relacionar estos aprendizajes con la vida diaria.</p>
+  </div>
+
+  <div class="info">
+    <h3>Información del curso</h3>
+
+    <details open>
+      <summary>Objetivo general</summary>
+      <div class="cuerpo"><p>Desarrollar en los participantes habilidades de empatía mediante el reconocimiento de las emociones propias, la comprensión de las experiencias y perspectivas de otras personas y la reflexión sobre las consecuencias de sus acciones, promoviendo una convivencia respetuosa y responsable en los entornos presenciales, digitales y naturales.</p></div>
+    </details>
+
+    <details>
+      <summary>Objetivos específicos</summary>
+      <div class="cuerpo"><ul>
+        <li>Fortalecer el autoconocimiento emocional mediante la identificación y expresión de emociones, el reconocimiento de las necesidades personales y la práctica del autocuidado y el establecimiento de límites.</li>
+        <li>Fomentar la comprensión y el respeto hacia otras personas mediante la escucha activa, el reconocimiento de diferentes perspectivas y la resolución pacífica de conflictos en situaciones cotidianas y digitales.</li>
+        <li>Promover comportamientos empáticos y responsables a través de la solidaridad, la cooperación, el respeto por los seres vivos, el cuidado del medioambiente y la participación en acciones concretas dentro de la comunidad.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Perfil de egreso</summary>
+      <div class="cuerpo">
+        <p>Al finalizar el curso, se espera que los participantes sean capaces de reconocer sus emociones y necesidades, valorar el autocuidado y establecer límites personales. También se busca que consideren las perspectivas de otras personas, comprendan que escuchar no significa necesariamente estar de acuerdo y reflexionen sobre las consecuencias de sus decisiones.</p>
+        <p>Asimismo, se espera que puedan comunicarse con respeto, participar en la resolución pacífica de conflictos, actuar responsablemente en entornos digitales y mostrar disposición para cuidar a los animales, respetar a los seres vivos y proteger el entorno. El propósito es que integren la empatía en sus relaciones y actividades cotidianas.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Aprendizajes esperados</summary>
+      <div class="cuerpo"><ul>
+        <li>Identificar y expresar emociones y necesidades personales.</li>
+        <li>Reconocer la importancia de la autoestima, el autocuidado y los límites personales.</li>
+        <li>Explicar qué es la empatía y distinguirla de estar de acuerdo con otra persona.</li>
+        <li>Practicar la escucha activa y considerar perspectivas diferentes.</li>
+        <li>Reflexionar sobre las consecuencias de las acciones propias.</li>
+        <li>Utilizar formas de comunicación respetuosa y proponer soluciones pacíficas a los conflictos.</li>
+        <li>Reconocer la importancia de la empatía en los entornos digitales.</li>
+        <li>Identificar acciones de solidaridad, cooperación y participación comunitaria.</li>
+        <li>Proponer acciones para el respeto de los animales y el cuidado del medioambiente.</li>
+        <li>Diseñar un reto personal de empatía que pueda aplicarse en la vida cotidiana.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>¿Cómo trabajaremos?</summary>
+      <div class="cuerpo">
+        <p>El curso se desarrollará mediante explicaciones breves, ejemplos de la vida cotidiana, análisis de situaciones, preguntas de reflexión y actividades prácticas. Conforme se incorporen nuevos recursos, también podrán utilizarse imágenes, videos, materiales audiovisuales y ejercicios interactivos.</p>
+        <p>Se busca que cada participante relacione los temas con situaciones reales, proponga alternativas y reflexione sobre sus decisiones. No será necesario compartir experiencias personales que prefiera mantener privadas.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Compromisos del participante</summary>
+      <div class="cuerpo"><ul>
+        <li>Leer y realizar las actividades de cada unidad.</li>
+        <li>Respetar las opiniones y experiencias diferentes.</li>
+        <li>Reflexionar sobre las situaciones sin burlas ni juicios.</li>
+        <li>Utilizar un lenguaje respetuoso al comunicarse.</li>
+        <li>Proponer acciones concretas para mejorar la convivencia.</li>
+        <li>Aplicar, de acuerdo con sus posibilidades, lo aprendido en la vida cotidiana.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>¿Cómo se revisarán los aprendizajes?</summary>
+      <div class="cuerpo">
+        <p>La evaluación tendrá un enfoque formativo. Se tomarán en cuenta la comprensión de los temas, la reflexión sobre las situaciones presentadas, las respuestas a las preguntas y la elaboración de propuestas para aplicar la empatía.</p>
+        <p>La finalidad no es calificar lo que una persona debe sentir, sino valorar su comprensión, su capacidad para analizar situaciones y las alternativas respetuosas y responsables que proponga.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="aviso"><strong>Antes de continuar:</strong> puedes avanzar a tu propio ritmo. Lo importante es comprender los temas y pensar cómo aplicarlos en tu vida.</div>
+
+  <div class="acciones">
+    <button class="btn btn-2" onclick="ir('bienvenida')">Volver a la bienvenida</button>
+    <button class="btn btn-1" onclick="ir('unidades')">Conocer las unidades →</button>
+  </div>
+</section>
+
+<!-- 3. UNIDADES -->
+<section id="unidades" class="oculto">
+  <div class="cab">
+    <h2 tabindex="-1">¡Comencemos el recorrido!</h2>
+    <p>El curso tiene cinco unidades, desde el conocimiento personal hasta las acciones que podemos realizar para mejorar nuestro entorno. Recórrelas en orden o vuelve a consultar la que quieras.</p>
+  </div>
+
+  <ol class="lista">
+    <li><span class="num">1</span><div><h3>Yo también importo</h3><p class="lema2">Conocerme para cuidarme</p><p>Reconoce tus emociones, identifica tus necesidades y descubre por qué es importante cuidar de ti mismo.</p></div><button class="btn btn-1 entrar" onclick="ir('unidad1')">Entrar →</button></li>
+    <li><span class="num">2</span><div><h3>Ponte en mis zapatos</h3><p class="lema2">Aprender a mirar desde otros ojos</p><p>Aprende a escuchar, comprender otros puntos de vista y respetar las diferencias.</p></div><button class="btn btn-1 entrar" onclick="ir('unidad2')">Entrar →</button></li>
+    <li><span class="num">3</span><div><h3>Lo que hacemos deja huella</h3><p class="lema2">Convivir también se aprende</p><p>Descubre cómo nuestras decisiones influyen en los demás y cómo resolver conflictos de manera respetuosa.</p></div></li>
+    <li><span class="num">4</span><div><h3>Un mundo que siente</h3><p class="lema2">Cuidar va más allá de las personas</p><p>Reflexiona sobre el respeto a los animales, los seres vivos y el medioambiente.</p></div><button class="btn btn-1 entrar" onclick="ir('unidad4')">Entrar →</button></li>
+    <li><span class="num">5</span><div><h3>Hagamos comunidad</h3><p class="lema2">Pequeñas acciones, grandes cambios</p><p>Pon en práctica lo aprendido mediante acciones de solidaridad, cooperación y empatía cotidiana.</p></div></li>
+  </ol>
+
+  <div class="acciones">
+    <button class="btn btn-2" onclick="ir('presentacion')">Volver a la presentación</button>
+  </div>
+</section>
+
+<!-- UNIDAD 1 -->
+<section id="unidad1" class="oculto">
+  <div class="u-cab"><h2 tabindex="-1">Unidad 1. Yo también importo</h2><p>Conocerme para cuidarme</p></div>
+  <div class="u-barra" aria-hidden="true"><i id="u1-ubarra"></i></div>
+  <p class="u-prog" id="u1-uprog"></p>
+  <div class="u-grid">
+    <nav class="u-nav" aria-label="Contenido de la unidad">
+      <button data-n="0" onclick=\"uir('u1',0)\">Introducción</button>
+      <button data-n="1" onclick=\"uir('u1',1)\">1.1 Autoconocimiento</button>
+      <button data-n="2" onclick=\"uir('u1',2)\">1.2 Mis emociones</button>
+      <button data-n="3" onclick=\"uir('u1',3)\">1.3 Expresar lo que siento<b id="u1-b-a1"></b></button>
+      <button data-n="4" onclick=\"uir('u1',4)\">1.4 Autoestima y autocuidado</button>
+      <button data-n="5" onclick=\"uir('u1',5)\">1.5 Necesidades y límites<b id="u1-b-a2"></b></button>
+      <button data-n="6" onclick=\"uir('u1',6)\">Evaluación final<b id="u1-b-fin"></b></button>
+      <button data-n="7" onclick=\"uir('u1',7)\">Mis resultados</button>
+      <button data-n="8" onclick="uir('u1',8)">Referencias</button>
+    </nav>
+    <div class="u-main">
+
+<div id="u1-up-0" class="u-texto">
+  <h3>Introducción</h3>
+  <p>Para desarrollar la empatía es importante comenzar por conocernos a nosotros mismos. Reconocer quiénes somos, qué sentimos, qué necesitamos y cómo reaccionamos ante diferentes situaciones nos permite comprender mejor nuestras emociones y relacionarnos de manera más saludable con los demás.</p>
+  <p>El autoconocimiento nos ayuda a identificar nuestras cualidades, reconocer nuestras áreas de mejora, expresar nuestros sentimientos y aprender a cuidar nuestro bienestar. También nos permite comprender que todas las personas tenemos necesidades, emociones y límites que merecen ser respetados.</p>
+  <p>En esta unidad se abordarán aspectos fundamentales del conocimiento personal, el reconocimiento emocional, la expresión de sentimientos, la autoestima, el autocuidado y los límites personales, mediante situaciones cotidianas y actividades que permitirán poner en práctica lo aprendido.</p>
+  <h4>Aprendizajes esperados</h4>
+  <p>Al terminar esta unidad podrás:</p>
+  <ul>
+    <li>Reconocer características personales, cualidades, intereses y áreas de mejora.</li>
+    <li>Identificar emociones y comprender cómo se manifiestan.</li>
+    <li>Diferenciar entre sentir una emoción y actuar impulsivamente.</li>
+    <li>Reconocer formas adecuadas de expresar sentimientos.</li>
+    <li>Comprender la importancia de la autoestima y el autocuidado.</li>
+    <li>Identificar necesidades personales y establecer límites saludables.</li>
+    <li>Aplicar estrategias para favorecer su bienestar emocional.</li>
+  </ul>
+</div>
+
+<div id="u1-up-1" class="oculto">
+  <div class="u-texto">
+    <h3>1.1 Autoconocimiento: ¿Quién soy?</h3>
+    <p>El autoconocimiento es la capacidad de reconocer y comprender nuestras propias características, pensamientos, emociones, intereses, habilidades, valores y comportamientos. Nos permite identificar qué nos hace únicos, qué actividades disfrutamos, cuáles son nuestras fortalezas y qué aspectos podemos mejorar.</p>
+    <p>Conocernos no significa tener todas las respuestas sobre nosotros mismos, sino aprender a observarnos y comprender cómo somos, cómo actuamos y qué influye en nuestras decisiones.</p>
+    <h4>Aspectos que forman parte del autoconocimiento</h4>
+    <ul>
+      <li><strong>Características personales:</strong> cualidades, personalidad y formas de comportarnos.</li>
+      <li><strong>Intereses:</strong> actividades, temas o experiencias que disfrutamos.</li>
+      <li><strong>Fortalezas:</strong> habilidades o cualidades que nos ayudan a enfrentar diferentes situaciones.</li>
+      <li><strong>Áreas de mejora:</strong> aspectos que podemos desarrollar mediante el aprendizaje y la práctica.</li>
+      <li><strong>Valores personales:</strong> principios que orientan nuestras decisiones y acciones.</li>
+    </ul>
+    <h4>¿Por qué es importante conocernos?</h4>
+    <p>El autoconocimiento nos permite tomar decisiones más conscientes, reconocer nuestras capacidades y comprender nuestras reacciones. También nos ayuda a identificar aquello que necesitamos para sentirnos bien y a evitar compararnos constantemente con otras personas.</p>
+    <div class="ejemplo"><strong>Por ejemplo:</strong> una mamá puede darse cuenta de que le cuesta hablar en las reuniones de la escuela de sus hijos, pero que tiene facilidad para organizar actividades y ayudar a los demás. Reconocer estas características le permite valorar sus habilidades y trabajar poco a poco en aquello que desea mejorar.</div>
+    <p>Una manera sencilla de empezar es observarte durante unos días: qué actividades te dan energía, cuáles te cansan y en qué momentos te sientes más tranquilo o más inquieto. No tiene que ser perfecto; basta con prestarte atención.</p>
+    <div class="pausa"><strong>Pausa y piensa:</strong> ¿qué es lo que mejor se te da? ¿Qué te gustaría aprender? Anótalo en una libreta o en tu celular.</div>
+  </div>
+  
+</div>
+
+<div id="u1-up-2" class="oculto">
+  <div class="u-texto">
+    <h3>1.2 Reconocimiento de mis emociones</h3>
+    <p>Las emociones son respuestas que experimentamos ante diferentes situaciones, pensamientos, recuerdos o estímulos. Nos permiten reaccionar ante lo que sucede a nuestro alrededor y nos brindan información sobre cómo nos sentimos y qué necesitamos.</p>
+    <p>Todas las emociones cumplen una función y forman parte de la experiencia humana. No existen emociones que debamos considerar incorrectas por sí mismas; sin embargo, es importante aprender a reconocerlas y regular nuestras reacciones.</p>
+    <h4>Emociones básicas</h4>
+    <ul>
+      <li><strong>Alegría:</strong> aparece cuando vivimos situaciones agradables, alcanzamos una meta o compartimos momentos positivos.</li>
+      <li><strong>Tristeza:</strong> puede surgir ante una pérdida, decepción, separación o situación que nos afecta.</li>
+      <li><strong>Enojo:</strong> aparece cuando sentimos frustración, injusticia, molestia o cuando algo no sucede como esperamos.</li>
+      <li><strong>Miedo:</strong> surge cuando percibimos una amenaza, peligro o situación desconocida.</li>
+      <li><strong>Sorpresa:</strong> aparece ante acontecimientos inesperados.</li>
+      <li><strong>Asco:</strong> se relaciona con aquello que percibimos como desagradable o que rechazamos.</li>
+    </ul>
+    <h4>¿Cómo podemos reconocer nuestras emociones?</h4>
+    <p>Las emociones pueden manifestarse de diferentes maneras:</p>
+    <ul>
+      <li><strong>En nuestro cuerpo:</strong> sudoración, tensión muscular, lágrimas, aceleración del corazón o sensación de cansancio.</li>
+      <li><strong>En nuestros pensamientos:</strong> preocupación, entusiasmo, inseguridad, pensamientos negativos o recuerdos.</li>
+      <li><strong>En nuestro comportamiento:</strong> alejarnos, hablar más rápido, sonreír, llorar, guardar silencio o reaccionar impulsivamente.</li>
+    </ul>
+    <p>También es importante reconocer que una misma situación puede provocar emociones diferentes en cada persona, debido a sus experiencias, pensamientos y circunstancias.</p>
+    <div class="ejemplo"><strong>Por ejemplo:</strong> hablar frente a un grupo puede generar entusiasmo en una persona y miedo o nerviosismo en otra. Ambas respuestas son válidas.</div>
+    <p>Ponerle nombre a lo que sentimos ayuda a entenderlo. Decir “estoy nervioso” o “me siento frustrada” nos da más claridad que quedarnos con una sensación confusa, y facilita pedir lo que necesitamos.</p>
+    <div class="pausa"><strong>Pausa y piensa:</strong> ¿cómo te sentiste hoy? ¿En qué parte del cuerpo lo notaste?</div>
+  </div>
+  
+</div>
+
+<div id="u1-up-3" class="oculto">
+  <div class="u-texto">
+    <h3>1.3 Expresar lo que siento</h3>
+    <p>Expresar nuestras emociones significa comunicar lo que sentimos, pensamos o necesitamos de manera clara y respetuosa. Esta habilidad nos permite comprendernos mejor, evitar que las emociones se acumulen y fortalecer nuestras relaciones con otras personas.</p>
+    <p>La expresión emocional puede realizarse mediante palabras, escritura, gestos, dibujos, actividades artísticas o conversaciones. Sin embargo, es importante aprender a expresar nuestros sentimientos sin lastimar, insultar o agredir a los demás.</p>
+    <h4>Formas adecuadas de expresar nuestras emociones</h4>
+    <ul>
+      <li>Hablar sobre lo que sentimos utilizando un lenguaje respetuoso.</li>
+      <li>Explicar qué situación provocó una emoción.</li>
+      <li>Reconocer nuestras necesidades y comunicarlas.</li>
+      <li>Buscar un momento adecuado para conversar.</li>
+      <li>Pedir ayuda cuando no sabemos cómo manejar una emoción.</li>
+      <li>Tomarnos un tiempo para calmarnos antes de responder.</li>
+    </ul>
+    <p>Una estrategia útil consiste en expresar nuestros sentimientos mediante frases en primera persona, por ejemplo:</p>
+    <ul>
+      <li>“Me siento triste cuando no me toman en cuenta”.</li>
+      <li>“Me molestó lo que pasó y quisiera hablarlo”.</li>
+      <li>“Me siento nervioso porque no sé qué va a suceder”.</li>
+      <li>“Necesito un momento para tranquilizarme”.</li>
+      <li>“Me gustaría que escucharas lo que quiero decir”.</li>
+    </ul>
+    <h4>Expresar no significa reaccionar impulsivamente</h4>
+    <p>Es importante diferenciar entre comunicar una emoción y actuar bajo su influencia sin pensar en las consecuencias.</p>
+    <div class="ejemplo"><strong>Por ejemplo:</strong> si alguien nos molesta, podemos sentir enojo. Expresar adecuadamente esa emoción implica explicar lo que nos incomodó y buscar una solución, en lugar de insultar, golpear o destruir objetos.</div>
+    <p>Una guía práctica para expresarte es completar esta frase: <strong>“Me siento… cuando… y necesito…”</strong>. Por ejemplo: “Me siento preocupado cuando no me avisan que llegarán tarde, y necesito que me manden un mensaje”.</p>
+    <div class="pausa"><strong>Pausa y piensa:</strong> piensa en algo que te molestó recientemente. ¿Cómo lo dirías con esa frase?</div>
+  </div>
+  <div class="act"><h3>Actividad 1. Me conozco y reconozco lo que siento</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u1-act-a1"></div></div>
+</div>
+
+<div id="u1-up-4" class="oculto u-texto">
+  <h3>1.4 Autoestima y autocuidado</h3>
+  <p>La autoestima es la valoración que tenemos de nosotros mismos. Se relaciona con la manera en que reconocemos nuestras cualidades, aceptamos nuestras características, valoramos nuestras capacidades y nos tratamos ante los errores o dificultades.</p>
+  <p>Tener una autoestima saludable no significa pensar que somos mejores que otras personas o que nunca nos equivocamos. Significa reconocer nuestro valor, comprender que podemos mejorar y tratarnos con respeto incluso cuando enfrentamos dificultades.</p>
+  <h4>¿Cómo se fortalece la autoestima?</h4>
+  <ul>
+    <li>Reconocer nuestras cualidades y capacidades.</li>
+    <li>Aceptar que cometer errores forma parte del aprendizaje.</li>
+    <li>Evitar compararnos constantemente con otras personas.</li>
+    <li>Valorar nuestros esfuerzos y avances.</li>
+    <li>Utilizar un lenguaje interno respetuoso.</li>
+    <li>Establecer metas realistas.</li>
+    <li>Reconocer que merecemos respeto y buen trato.</li>
+  </ul>
+  <div class="ejemplo"><strong>Por ejemplo:</strong> si alguien no obtiene el resultado que esperaba en un examen, en su trabajo o en una tarea de la casa, puede pensar: “No sirvo para esto”. Esa forma de pensar afecta la confianza. Una manera más saludable de verlo sería: “No salió como esperaba, pero puedo identificar qué necesito practicar y mejorar”.</div>
+  <h4>El autocuidado</h4>
+  <p>El autocuidado consiste en realizar acciones que favorecen nuestra salud física, emocional, mental y social. Puede incluir:</p>
+  <ul>
+    <li><strong>Autocuidado físico:</strong> dormir adecuadamente, alimentarnos, mantener higiene y realizar actividad física.</li>
+    <li><strong>Autocuidado emocional:</strong> reconocer sentimientos, descansar cuando lo necesitamos y pedir apoyo.</li>
+    <li><strong>Autocuidado mental:</strong> organizar actividades, aprender, evitar la sobrecarga y dedicar tiempo a actividades agradables.</li>
+    <li><strong>Autocuidado social:</strong> convivir con personas que nos respetan, establecer relaciones saludables y buscar ayuda cuando sea necesario.</li>
+  </ul>
+  <p>El autocuidado no es egoísmo. Cuidar de nosotros mismos nos permite atender nuestras necesidades y relacionarnos con los demás de una manera más saludable. Piensa en un padre o una madre de familia agotados: les cuesta más acompañar a sus hijos. Descansar también es una forma de cuidar a quienes queremos.</p>
+  <div class="pausa"><strong>Pausa y piensa:</strong> ¿qué pequeña acción de autocuidado podrías hacer hoy?</div>
+</div>
+
+<div id="u1-up-5" class="oculto">
+  <div class="u-texto">
+    <h3>1.5 Mis necesidades y límites personales</h3>
+    <p>Las necesidades personales son aquellas condiciones que contribuyen a nuestro bienestar y desarrollo. Todas las personas necesitamos sentirnos seguras, descansar, recibir respeto, expresar nuestras emociones, convivir, aprender y contar con apoyo cuando lo necesitamos.</p>
+    <p>Reconocer nuestras necesidades nos permite identificar qué situaciones nos hacen sentir bien, cuáles nos afectan y qué acciones podemos realizar para cuidar nuestro bienestar.</p>
+    <h4>Tipos de necesidades personales</h4>
+    <ul>
+      <li><strong>Físicas:</strong> descanso, alimentación, higiene, movimiento y seguridad.</li>
+      <li><strong>Emocionales:</strong> afecto, comprensión, tranquilidad, reconocimiento y apoyo.</li>
+      <li><strong>Sociales:</strong> convivencia, pertenencia, amistad y relaciones respetuosas.</li>
+      <li><strong>Personales:</strong> autonomía, privacidad, tiempo propio y oportunidad de tomar decisiones.</li>
+    </ul>
+    <h4>¿Qué son los límites personales?</h4>
+    <p>Los límites personales son acuerdos o decisiones que establecemos para proteger nuestro bienestar, nuestra seguridad, nuestra comodidad y nuestros derechos. Permiten expresar lo que aceptamos y lo que no, así como comunicar de manera respetuosa cuando una situación nos incomoda. Algunos ejemplos son:</p>
+    <ul>
+      <li><strong>Límites físicos:</strong> decidir quién puede tocarnos o acercarse a nuestro cuerpo.</li>
+      <li><strong>Límites emocionales:</strong> expresar cuando un comentario o comportamiento nos afecta.</li>
+      <li><strong>Límites de tiempo:</strong> establecer cuánto tiempo podemos dedicar a una actividad.</li>
+      <li><strong>Límites digitales:</strong> proteger nuestra privacidad, fotografías, información y comunicación en internet.</li>
+    </ul>
+    <h4>¿Cómo podemos establecer límites?</h4>
+    <ol>
+      <li>Identificar qué situación nos incomoda.</li>
+      <li>Reconocer qué necesidad o derecho está siendo afectado.</li>
+      <li>Comunicar nuestro límite de forma clara y respetuosa.</li>
+      <li>Mantener nuestra decisión cuando sea necesario.</li>
+      <li>Buscar apoyo de una persona de confianza si el límite no es respetado o si nos encontramos en una situación insegura.</li>
+    </ol>
+    <p>Establecer límites no significa ser grosero, egoísta o rechazar a los demás. Significa reconocer que nuestro bienestar es importante y que podemos expresar nuestras necesidades.</p>
+    <div class="pausa"><strong>Pausa y piensa:</strong> ¿hay algo que sueles aceptar aunque te incomode? ¿Cómo podrías decirlo con respeto?</div>
+  </div>
+  <div class="act"><h3>Actividad 2. Me valoro, me cuido y pongo límites</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u1-act-a2"></div></div>
+</div>
+
+<div id="u1-up-6" class="oculto">
+  <div class="u-texto">
+    <h3>Evaluación final: mi bienestar también es importante</h3>
+    <p>Reúne todo lo que viste en la unidad con una situación de la vida diaria. Son 10 preguntas y cada una vale 10 puntos.</p>
+    <div class="ejemplo"><strong>Caso práctico.</strong> Alex ha tenido una semana complicada. Tiene varias tareas pendientes, ha dormido poco y se siente cansado. Durante una actividad en clase cometió un error y algunos compañeros se rieron. Alex se sintió avergonzado, triste y enojado, por lo que comenzó a pensar que no era bueno para estudiar.<br><br>Más tarde, un amigo le pidió sus apuntes para realizar una tarea. Alex quería ayudarlo, pero también necesitaba terminar sus propios trabajos y descansar.</div>
+  </div>
+  <div class="act"><h3>Preguntas</h3><div id="u1-act-fin"></div></div>
+</div>
+
+<div id="u1-up-7" class="oculto u-texto">
+  <h3>Mis resultados</h3>
+  <p>Aquí aparece tu mejor calificación en cada actividad. Puedes repetir una actividad las veces que quieras para mejorarla.</p>
+  <ul class="filas" id="u1-filas"></ul>
+  <div class="res" id="u1-resumen" role="status"></div>
+  <h4>Cierre de la unidad</h4>
+  <p>Conocernos es el primer paso para comprender lo que sentimos, reconocer nuestras necesidades y aprender a cuidarnos. Todas las personas tenemos cualidades, emociones, dificultades y experiencias que forman parte de nuestra identidad.</p>
+  <p>Reconocer nuestro valor nos permite tratarnos con respeto, expresar nuestras emociones de manera adecuada y establecer límites saludables. Además, cuando comprendemos mejor nuestras propias experiencias, podemos comenzar a entender que los demás también sienten, necesitan y viven situaciones diferentes a las nuestras.</p>
+  <div class="ejemplo"><strong>“Conocerme, escucharme y cuidarme también es una forma de reconocer mi valor.”</strong></div>
+</div>
+
+<div id="u1-up-8" class="oculto u-texto"><h3>Referencias</h3><p>Páginas en español consultadas el 2 de diciembre de 2026. Sirven para profundizar en los temas de la unidad; si alguna cambia de dirección con el tiempo, búscala por su título.</p><ul class="refs"><li>UNESCO (2024). <em>Aportes para la enseñanza de habilidades socioemocionales, brief n.° 3: estudio ERCE 2019; experiencias de educación socioemocional en el aula.</em> <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391086" target="_blank" rel="noopener">https://unesdoc.unesco.org/ark:/48223/pf0000391086</a></li><li>Aula Abierta, Catedu (Gobierno de Aragón). <em>Herramientas digitales para la educación emocional: Emociones básicas.</em> <a href="https://libros.catedu.es/books/herramientas-digitales-para-la-educacion-emocional/page/32-emociones-basicas/export/pdf" target="_blank" rel="noopener">https://libros.catedu.es/books/herramientas-digitales-para-la-educacion-emocional/page/32-emociones-basicas/export/pdf</a></li><li>Infobae (14 de abril de 2026). <em>Cómo fortalecer la autoestima para construir relaciones más auténticas y saludables, según una experta.</em> <a href="https://www.infobae.com/tendencias/2026/04/14/como-fortalecer-la-autoestima-para-construir-relaciones-mas-autenticas-y-saludables-segun-una-experta/" target="_blank" rel="noopener">https://www.infobae.com/tendencias/2026/04/14/como-fortalecer-la-autoestima-para-construir-relaciones-mas-autenticas-y-saludables-segun-una-experta/</a></li><li>La Nación (7 de junio de 2026). <em>El arte de decir que no: cuando poner límites es un acto de autocuidado.</em> <a href="https://www.lanacion.com.ar/salud/el-arte-de-decir-que-no-cuando-poner-limites-es-un-acto-de-autocuidado-nid07062026/" target="_blank" rel="noopener">https://www.lanacion.com.ar/salud/el-arte-de-decir-que-no-cuando-poner-limites-es-un-acto-de-autocuidado-nid07062026/</a></li><li>Positive Psychology. <em>Excelente autocuidado: establecer límites saludables.</em> <a href="https://positivepsychology.com/es/excelente-autocuidado-establecer-limites-saludables/" target="_blank" rel="noopener">https://positivepsychology.com/es/excelente-autocuidado-establecer-limites-saludables/</a></li><li>Unobravo. <em>Cómo poner límites.</em> <a href="https://www.unobravo.com/es/blog/poner-limites" target="_blank" rel="noopener">https://www.unobravo.com/es/blog/poner-limites</a></li></ul></div>
+
+<div class="u-pie">
+  <button class="btn btn-2" id="u1-ant" onclick="usal('u1',-1)">← Anterior</button>
+  <button class="btn btn-1" id="u1-sig" onclick="usal('u1',1)">Siguiente →</button>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- UNIDAD 2 -->
+<section id="unidad2" class="oculto">
+  <div class="u-cab"><h2 tabindex="-1">Unidad 2. Ponte en mis zapatos</h2><p>Aprender a mirar desde otros ojos</p></div>
+  <div class="u-barra" aria-hidden="true"><i id="u2-ubarra"></i></div>
+  <p class="u-prog" id="u2-uprog"></p>
+  <div class="u-grid">
+    <nav class="u-nav" aria-label="Contenido de la unidad">
+      <button data-n="0" onclick="uir('u2',0)">Introducción</button>
+      <button data-n="1" onclick="uir('u2',1)">2.1 ¿Qué es la empatía?</button>
+      <button data-n="2" onclick="uir('u2',2)">2.2 Comprender y estar de acuerdo<b id="u2-b-a1"></b></button>
+      <button data-n="3" onclick="uir('u2',3)">2.3 Escucha activa</button>
+      <button data-n="4" onclick="uir('u2',4)">2.4 Perspectivas</button>
+      <button data-n="5" onclick="uir('u2',5)">2.5 No juzgar rápido<b id="u2-b-a2"></b></button>
+      <button data-n="6" onclick="uir('u2',6)">Evaluación final<b id="u2-b-fin"></b></button>
+      <button data-n="7" onclick="uir('u2',7)">Mis resultados</button>
+      <button data-n="8" onclick="uir('u2',8)">Referencias</button>
+    </nav>
+    <div class="u-main">
+<div id="u2-up-0" class="u-texto"><h3>Introducción</h3>
+<p>Cada persona vive una misma situación de forma distinta porque tiene otra historia, otras emociones y otro contexto. La empatía nos invita a escuchar y tratar de comprender esa perspectiva sin juzgarla de inmediato.</p>
+<p>La empatía no es adivinar lo que el otro siente: es escuchar, observar y darle espacio para expresarse. Según Daniel Goleman, es una competencia central de la inteligencia emocional, que él define como la capacidad de reconocer nuestros sentimientos y los de los demás, para motivarnos y gestionar bien nuestras relaciones.</p>
+<p>La UNESCO la considera una habilidad socioemocional que se aprende observando e interactuando con otras personas, en la escuela, en casa y en la comunidad. No nacemos con ella terminada: la aprendemos.</p>
+<h4>Aprendizajes esperados</h4><p>Al terminar esta unidad podrás:</p>
+<ul><li>Explicar qué es la empatía con tus propias palabras.</li><li>Distinguir entre comprender, sentir y estar de acuerdo.</li><li>Practicar la escucha activa sin interrumpir.</li><li>Pensar al menos tres explicaciones posibles antes de juzgar una conducta.</li><li>Proponer formas respetuosas de acercarte a otra persona.</li></ul></div>
+<div id="u2-up-1" class="oculto u-texto"><h3>2.1 ¿Qué es la empatía?</h3>
+<p>Es la capacidad de reconocer, comprender y considerar las emociones y experiencias de otra persona, como si miraras a través de sus ojos, sin olvidar que es su experiencia, no la tuya. Davis (1996) la concibe como ponerse en el lugar del otro, lo que permite una respuesta afectiva.</p>
+<h4>Los tres tipos de empatía (Goleman)</h4>
+<ul><li><strong>Empatía cognitiva: “Entiendo”.</strong> Entender lo que otra persona piensa y siente. Ejemplo: “Comprendo que estás enojado porque esperabas más apoyo”.</li>
+<li><strong>Empatía afectiva o emocional: “Siento contigo”.</strong> Sentir en tu propio cuerpo una parte de la emoción del otro. Ejemplo: se te humedecen los ojos cuando alguien llora.</li>
+<li><strong>Preocupación empática o compasiva: “Quiero ayudar”.</strong> No solo entender y sentir, sino querer que la otra persona esté mejor. Es el puente hacia la acción.</li></ul>
+<div class="ejemplo"><strong>Por ejemplo:</strong> una vecina pasa frente a ti con gesto serio y no saluda. Sin empatía piensas: “Es grosera”. Con empatía piensas: “¿Qué le habrá pasado hoy? Quizá está preocupada, cansada o tuvo un problema en casa”.</div>
+<div class="pausa"><strong>Pausa y piensa:</strong> ¿cuándo fue la última vez que alguien te entendió sin que tuvieras que explicar todo?</div></div>
+<div id="u2-up-2" class="oculto"><div class="u-texto"><h3>2.2 Comprender no es lo mismo que estar de acuerdo</h3>
+<p>Puedes escuchar y comprender una opinión sin compartirla. Eso es madurez emocional.</p>
+<ul><li><strong>Comprender es:</strong> “Entiendo por qué piensas así”.</li><li><strong>Estar de acuerdo es:</strong> “Yo pienso lo mismo que tú”.</li><li><strong>Respetar es:</strong> “Aunque pienso diferente, te escucho”.</li></ul>
+<div class="ejemplo"><strong>Por ejemplo:</strong> a tu amigo no le gusta el mismo equipo de fútbol que a ti. Puedes entender por qué le gusta, sin cambiar de equipo. Y una madre puede entender por qué su hijo adolescente no quiere ir a una reunión familiar, sin obligarlo a pensar como ella.</div></div>
+<div class="act"><h3>Actividad 1. ¿Qué es la empatía?</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u2-act-a1"></div></div></div>
+<div id="u2-up-3" class="oculto u-texto"><h3>2.3 Escucha activa</h3>
+<p>La escucha activa es una técnica basada en el trabajo de Carl Rogers, que consiste en demostrar al hablante que lo has entendido, no solo lo que dice, sino también los sentimientos que hay detrás de lo que dice.</p>
+<h4>Cómo se practica</h4>
+<ul><li><strong>Cuerpo:</strong> mira a los ojos, asiente, mantén una postura abierta y deja el celular.</li><li><strong>No interrumpas:</strong> deja que termine, aunque creas saber qué va a decir.</li><li><strong>Parafrasea:</strong> “Si te entendí bien, te sentiste triste porque nadie te eligió en el equipo, ¿verdad?”.</li><li><strong>Valida:</strong> “Tiene sentido que te sientas así”.</li><li><strong>Pregunta:</strong> “¿Qué necesitas ahora? ¿Quieres que te escuche o que te ayude a buscar una solución?”.</li></ul>
+<h4>Lo que NO es escucha activa</h4>
+<ul><li>Dar consejos de inmediato: “Ya, no llores, no es para tanto”.</li><li>Contar tu historia: “A mí me pasó peor…”.</li><li>Juzgar: “Es que tú siempre exageras”.</li><li>Distraerte con el celular mientras el otro habla.</li></ul>
+<div class="pausa"><strong>Para practicar (en parejas):</strong> una persona cuenta una situación real, sin nombres. La otra solo puede hacer preguntas, sin dar consejos, durante 2 minutos. Al final dice: “Lo que entendí es que te sentiste… ¿es así?”.</div></div>
+<div id="u2-up-4" class="oculto u-texto"><h3>2.4 Diferentes perspectivas</h3>
+<p>Dos personas pueden vivir lo mismo y sentirlo diferente.</p>
+<div class="ejemplo"><strong>Por ejemplo:</strong> ante un examen o una entrevista de trabajo difícil, para una persona es un reto emocionante y para otra es una amenaza que le da ansiedad. Las dos tienen razón desde su experiencia.</div>
+<h4>¿Por qué vemos diferente?</h4>
+<p>Por nuestra edad, familia, cultura, experiencias pasadas, estado de ánimo y lo que sabemos o no sabemos de la situación.</p>
+<div class="pausa"><strong>Pausa y piensa:</strong> recuerda una película donde el villano tiene una razón. ¿Qué le pasó antes para actuar así? No justifica su acción, pero la explica. Eso es perspectiva.</div>
+<div class="pausa"><strong>Para practicar, las tres sillas:</strong> imagina tres sillas: Yo, La otra persona y Observador. Piensa en un conflicto corto, como “me quitaron mi lugar”, y completa en cada silla lo que pensarías y sentirías desde ahí. Verás que hay más de una versión.</div></div>
+<div id="u2-up-5" class="oculto"><div class="u-texto"><h3>2.5 Evitar los juicios apresurados</h3>
+<p>Un juicio apresurado es concluir rápido sin conocer el contexto. Antes de reaccionar, hazte la pregunta de oro de Marshall Rosenberg: <strong>“¿Qué necesidad no satisfecha hay detrás de este comportamiento?”</strong></p>
+<h4>Pasos para no juzgar rápido</h4>
+<ol><li><strong>Pausa:</strong> respira.</li><li><strong>Observa:</strong> ¿qué vi realmente? Sin inventar.</li><li><strong>Piensa:</strong> ¿qué otras 3 explicaciones podría haber?</li><li><strong>Pregunta:</strong> “¿Todo bien? ¿Te pasó algo?”.</li></ol>
+<div class="ejemplo"><strong>Por ejemplo:</strong> un compañero de trabajo no entrega su parte a tiempo. Juicio rápido: “Es flojo”. Otras explicaciones: no entendió, no tuvo material, cuidó a su hijo, está enfermo o tiene miedo de preguntar.</div>
+<div class="pausa"><strong>Empatía digital, reescribe estos mensajes:</strong> “Qué tonto, eso es fácil” puede ser “A mí también me costó al principio, ¿te ayudo?”. “Ya deja de llorar” puede ser “Se ve que te dolió, aquí estoy si quieres contarme”. Pruébalo con tus chats, redes y videojuegos.</div>
+<div class="pausa"><strong>Reto de una semana:</strong> cada día anota a quién escuchaste, qué sentía esa persona y qué hiciste para entenderla o ayudarla.</div></div>
+<div class="act"><h3>Actividad 2. Escucho y no juzgo</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u2-act-a2"></div></div></div>
+<div id="u2-up-6" class="oculto"><div class="u-texto"><h3>Evaluación final: ponte en mis zapatos</h3>
+<p>Son 8 preguntas sobre toda la unidad. Cada una vale 12.5 puntos.</p>
+<div class="ejemplo"><strong>Caso práctico.</strong> Camila nota que Iván, su compañero de trabajo, lleva varios días sin hablar en las reuniones y no entregó su parte a tiempo. Otra compañera comenta: “Es un flojo”. Camila decide acercarse a Iván.</div></div>
+<div class="act"><h3>Preguntas</h3><div id="u2-act-fin"></div></div></div>
+<div id="u2-up-7" class="oculto u-texto"><h3>Mis resultados</h3><p>Aquí aparece tu mejor calificación en cada actividad. Puedes repetirlas las veces que quieras para mejorar.</p>
+<ul class="filas" id="u2-filas"></ul><div class="res" id="u2-resumen" role="status"></div>
+<h4>Cierre de la unidad</h4>
+<div class="ejemplo"><strong>“Hoy aprendí que comprender no es estar de acuerdo, es escuchar sin juzgar.”</strong></div></div>
+<div id="u2-up-8" class="oculto u-texto"><h3>Referencias</h3><p>Páginas en español consultadas el 2 de diciembre de 2026. Sirven para profundizar en los temas de la unidad; si alguna cambia de dirección con el tiempo, búscala por su título.</p><ul class="refs"><li>UNESCO (2024). <em>Aportes para la enseñanza de habilidades socioemocionales, brief n.° 3: estudio ERCE 2019.</em> <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391086" target="_blank" rel="noopener">https://unesdoc.unesco.org/ark:/48223/pf0000391086</a></li><li>UNESCO. <em>Aportes para la enseñanza de habilidades socioemocionales, brief n.° 1: estudio ERCE 2019; resumen.</em> <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391084" target="_blank" rel="noopener">https://unesdoc.unesco.org/ark:/48223/pf0000391084</a></li><li>Shortform. <em>Daniel Goleman: La empatía requiere que prestes atención.</em> <a href="https://www.shortform.com/blog/es/daniel-goleman-empathy/" target="_blank" rel="noopener">https://www.shortform.com/blog/es/daniel-goleman-empathy/</a></li><li>Psicología y Mente. <em>Los 4 tipos de empatía (y sus características).</em> <a href="https://psicologiaymente.com/social/tipos-de-empatia" target="_blank" rel="noopener">https://psicologiaymente.com/social/tipos-de-empatia</a></li><li>Positive Psychology. <em>Cómo practicar la escucha activa: 16 ejemplos y técnicas.</em> <a href="https://www.positivepsychology.com/es/tecnicas-de-escucha-activa/" target="_blank" rel="noopener">https://www.positivepsychology.com/es/tecnicas-de-escucha-activa/</a></li><li>La Mente es Maravillosa (25 de noviembre de 2024). <em>Qué es la escucha activa, su importancia y ejemplos para practicarla.</em> <a href="https://lamenteesmaravillosa.com/que-es-la-escucha-activa-y-ejemplos-para-practicarla/" target="_blank" rel="noopener">https://lamenteesmaravillosa.com/que-es-la-escucha-activa-y-ejemplos-para-practicarla/</a></li><li>Banco Interamericano de Desarrollo (18 de abril de 2023). <em>¿Qué es la escucha activa y cómo practicarla?</em> <a href="https://www.iadb.org/es/blog/educacion/que-es-la-escucha-activa-y-como-practicarla" target="_blank" rel="noopener">https://www.iadb.org/es/blog/educacion/que-es-la-escucha-activa-y-como-practicarla</a></li><li>Positive Psychology. <em>Guía completa de comunicación no violenta.</em> <a href="https://positivepsychology.com/es/comunicacion-no-violenta/" target="_blank" rel="noopener">https://positivepsychology.com/es/comunicacion-no-violenta/</a></li><li>Unobravo. <em>Comunicación no violenta.</em> <a href="https://www.unobravo.com/es/blog/comunicacion-no-violenta" target="_blank" rel="noopener">https://www.unobravo.com/es/blog/comunicacion-no-violenta</a></li><li>Positive Psychology. <em>Error fundamental de atribución: cambiar el juego de la culpa.</em> <a href="https://positivepsychology.com/es/error-fundamental-de-atribucion/" target="_blank" rel="noopener">https://positivepsychology.com/es/error-fundamental-de-atribucion/</a></li><li>The Decision Lab. <em>¿Por qué subestimamos la influencia de la situación en el comportamiento de las personas?</em> <a href="https://thedecisionlab.com/es/biases/fundamental-attribution-error" target="_blank" rel="noopener">https://thedecisionlab.com/es/biases/fundamental-attribution-error</a></li></ul></div>
+<div class="u-pie">
+  <button class="btn btn-2" id="u2-ant" onclick="usal('u2',-1)">← Anterior</button>
+  <button class="btn btn-1" id="u2-sig" onclick="usal('u2',1)">Siguiente →</button>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIDAD 4 -->
+<section id="unidad4" class="oculto">
+  <div class="u-cab"><h2 tabindex="-1">Unidad 4. Un mundo que siente</h2><p>Cuidar va más allá de las personas</p></div>
+  <div class="u-barra" aria-hidden="true"><i id="u4-ubarra"></i></div>
+  <p class="u-prog" id="u4-uprog"></p>
+  <div class="u-grid">
+    <nav class="u-nav" aria-label="Contenido de la unidad"><button data-n="0" onclick="uir('u4',0)">Introducción</button><button data-n="1" onclick="uir('u4',1)">4.1 Animales</button><button data-n="2" onclick="uir('u4',2)">4.2 Vida silvestre<b id="u4-b-a1"></b></button><button data-n="3" onclick="uir('u4',3)">4.3 Medioambiente</button><button data-n="4" onclick="uir('u4',4)">4.4 Acciones cotidianas</button><button data-n="5" onclick="uir('u4',5)">4.5 Consumo responsable<b id="u4-b-a2"></b></button><button data-n="6" onclick="uir('u4',6)">Evaluación final<b id="u4-b-fin"></b></button><button data-n="7" onclick="uir('u4',7)">Mis resultados</button><button data-n="8" onclick="uir('u4',8)">Referencias</button></nav>
+    <div class="u-main">
+<div id="u4-up-0" class="u-texto"><h3>Introducción</h3>
+<p>Cuidar no es solo no hacer daño. También es fijarse en lo que el otro necesita, aunque no lo pueda decir con palabras. En los animales se nota en si tienen agua, sombra, espacio para moverse, si están asustados o si les duele algo. En el entorno se nota en si dejamos limpio el lugar donde estuvimos o si pensamos a dónde va a terminar lo que tiramos.</p>
+<p>La empatía digital también entra aquí, porque mucho de lo que aprendemos sobre animales y medioambiente lo vemos en redes. A veces ahí se comparten cosas que nos hacen reflexionar, pero otras veces se normaliza burlarse de los animales, asustarlos para grabarlos o dejar basura en lugares naturales solo por una foto. Ser empáticos también en lo digital es no compartir ese tipo de contenido y no aplaudirlo.</p>
+<h4>Aprendizajes esperados</h4><p>Al terminar esta unidad podrás:</p>
+<ul><li>Explicar qué significa que los animales sean seres sintientes.</li><li>Reconocer acciones que respetan a los animales y a la vida silvestre.</li><li>Entender cómo nuestras decisiones afectan al medioambiente.</li><li>Aplicar las 3R en el orden correcto en tu vida diaria.</li><li>Proponer una acción concreta de cuidado y de consumo responsable.</li></ul></div>
+<div id="u4-up-1" class="oculto u-texto"><h3>4.1 Empatía con los animales</h3>
+<p>Hoy la ciencia reconoce que muchos animales son seres sintientes, es decir, que pueden sentir dolor, miedo, placer y alegría. Lo respaldan la Organización Mundial de Sanidad Animal (OMSA) y la Declaración de Cambridge sobre la Conciencia de 2012, donde neurocientíficos señalaron que mamíferos y aves tienen las estructuras cerebrales necesarias para tener experiencias conscientes. En México, la UNAM también lo explica así: los animales sienten, recuerdan y aprenden.</p>
+<p>Por eso el bienestar animal no es solo darles de comer. Incluye que estén sanos, que tengan un lugar adecuado, que no vivan con miedo o estrés constante y que puedan comportarse como es propio de su especie. Un perro amarrado todo el día, un gato sin agua limpia o un pájaro en una jaula muy chiquita no están bien, aunque “se vean tranquilos”.</p>
+<h4>Ejemplos</h4>
+<ul><li>No jalarlos, asustarlos o molestarlos para grabar un video.</li><li>No dejarlos en el sol, sin agua o encerrados por horas.</li><li>Si vemos un animal herido o abandonado, avisar a un adulto o a una asociación, no ignorarlo.</li><li>Respetar a los animales aunque no nos gusten o nos den miedo.</li></ul>
+<div class="pausa"><strong>Pausa y piensa:</strong> ¿qué necesita un animal que conoces (de tu casa, de tu calle) para estar bien?</div></div>
+<div id="u4-up-2" class="oculto"><div class="u-texto"><h3>4.2 Respeto por la vida silvestre</h3>
+<p>Cada animal cumple una función, aunque no la veamos. Las abejas y otros polinizadores ayudan a que haya frutas y verduras, los murciélagos controlan plagas, las lombrices ayudan a que la tierra sea fértil. Cuando molestamos a un animal en su hábitat, lo sacamos de su lugar o le quitamos su comida, no solo lo afectamos a él: afectamos a todo lo que depende de él.</p>
+<h4>También es</h4>
+<ul><li>No tocar nidos ni llevarse crías “porque se ven solas”: muchas veces su mamá está cerca.</li><li>No comprar animales silvestres como mascotas, como loros, tortugas o iguanas, porque eso fomenta el tráfico ilegal.</li><li>No tirar basura en ríos, bosques o playas, porque muchos animales la confunden con comida y se enferman o mueren.</li></ul></div>
+<div class="act"><h3>Actividad 1. Animales y vida silvestre</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u4-act-a1"></div></div></div>
+<div id="u4-up-3" class="oculto u-texto"><h3>4.3 Cuidado del medioambiente</h3>
+<p>Todo lo que hacemos deja una huella. Si dejamos la llave abierta, si tiramos una botella al suelo, si usamos muchos plásticos de un solo uso, todo eso se acumula. La UNESCO impulsa la educación para el desarrollo sostenible, que busca que aprendamos a actuar de forma responsable por el bienestar de las personas y del planeta.</p>
+<p>No se trata de ser perfectos, se trata de ser conscientes. Una botella de plástico puede tardar cientos de años en degradarse, y si llega a un río puede terminar en el mar y afectar a tortugas, peces y aves. Cuidar el medioambiente empieza en lo chiquito: en el patio de la escuela, en la casa, en la calle.</p>
+<div class="pausa"><strong>Pausa y piensa:</strong> ¿a dónde crees que llega lo que tiras hoy?</div></div>
+<div id="u4-up-4" class="oculto u-texto"><h3>4.4 Acciones cotidianas</h3>
+<p>Aquí entran las 3R, pero en orden: <strong>primero reducir, luego reutilizar y al final reciclar.</strong> De nada sirve reciclar mucho si seguimos comprando y tirando mucho.</p>
+<ul><li><strong>Reducir residuos:</strong> lleva tu termo o botella reutilizable en vez de comprar botellas cada día, y di que no a la bolsa si no la necesitas.</li><li><strong>Ahorrar agua:</strong> cierra la llave mientras te cepillas los dientes y reporta fugas en tu escuela, trabajo o casa.</li><li><strong>Mantener limpios los espacios:</strong> levanta tu basura aunque no sea tuya y separa orgánico e inorgánico.</li><li><strong>Reutilizar:</strong> usa las hojas por los dos lados, dona ropa o útiles que ya no usas y repara algo antes de tirarlo.</li></ul>
+<p>En la escuela, en casa o en la comunidad se puede organizar por equipos: uno que revise que no queden llaves abiertas, otro que cuide las plantas y otro que se encargue de que los botes estén bien separados.</p>
+<div class="pausa"><strong>Para practicar, elegir también es cuidar:</strong> sales de la escuela o de un parque y ves una bolsa de papitas, una botella y un envoltorio tirados cerca de las jardineras. Hace aire y la basura se mueve hacia las plantas. Algunas personas pasan sin levantarla y una dice: “a mí no me toca, yo no la tiré”. Piensa: ¿qué pasaría si todos pensaran así? ¿Qué consecuencias tendría dejarla, a corto y largo plazo? ¿Cómo actuarías si te da pena que se burlen? ¿Cómo invitarías a cuidar, sin señalar a nadie, en una publicación o un video? ¿Qué acción pequeña harás esta semana, cuándo y con quién?</div></div>
+<div id="u4-up-5" class="oculto"><div class="u-texto"><h3>4.5 Consumo responsable</h3>
+<p>Consumo responsable no significa dejar de comprar, significa preguntarnos antes de comprar: ¿de verdad lo necesito?, ¿cuánto me va a durar?, ¿qué voy a hacer con esto cuando ya no sirva? Esto tiene que ver con el Objetivo de Desarrollo Sostenible 12 de la ONU, que busca consumo y producción responsables.</p>
+<p>Antes, durante y después de comprar, piensa en: necesidad, durabilidad, desperdicio y residuo.</p>
+<div class="ejemplo"><strong>Por ejemplo:</strong> si compramos una botella de agua todos los días, gastamos más dinero, generamos más plástico y contaminamos más. Si usamos un termo, gastamos menos y contaminamos menos.</div></div>
+<div class="act"><h3>Actividad 2. Cuido mi entorno y consumo con responsabilidad</h3><p>Elige la respuesta que mejor te parezca en cada pregunta. Al terminar verás cuántas acertaste y por qué.</p><div id="u4-act-a2"></div></div></div>
+<div id="u4-up-6" class="oculto"><div class="u-texto"><h3>Evaluación final: un mundo que siente</h3>
+<p>Son 8 preguntas sobre toda la unidad. Cada una vale 12.5 puntos.</p>
+<div class="ejemplo"><strong>Caso práctico.</strong> Lupe sale de una reunión en la escuela de su hijo y ve en el patio una bolsa de papitas, una botella y un envoltorio cerca de las jardineras. El aire los mueve hacia las plantas. Varias personas pasan sin levantarlos; una dice: “a mí no me toca, yo no la tiré”.</div></div>
+<div class="act"><h3>Preguntas</h3><div id="u4-act-fin"></div></div></div>
+<div id="u4-up-7" class="oculto u-texto"><h3>Mis resultados</h3><p>Aquí aparece tu mejor calificación en cada actividad. Puedes repetirlas las veces que quieras para mejorar.</p><ul class="filas" id="u4-filas"></ul><div class="res" id="u4-resumen" role="status"></div></div>
+<div id="u4-up-8" class="oculto u-texto"><h3>Referencias</h3><p>Páginas en español consultadas el 2 de diciembre de 2026. Sirven para profundizar en los temas de la unidad; si alguna cambia de dirección con el tiempo, búscala por su título.</p><ul class="refs"><li>Organización Mundial de Sanidad Animal (OMSA). <em>Bienestar animal.</em> <a href="https://www.woah.org/es/que-hacemos/sanidad-y-bienestar-animal/bienestar-animal/" target="_blank" rel="noopener">https://www.woah.org/es/que-hacemos/sanidad-y-bienestar-animal/bienestar-animal/</a></li><li>Infobae (11 de noviembre de 2026). <em>México lidera el abandono de perros y gatos en América Latina: UNAM pide reconocer a los animales como seres sintientes.</em> <a href="https://www.infobae.com/mexico/2026/11/11/mexico-lidera-el-abandono-de-perros-y-gatos-en-america-latina-unam-pide-reconocer-a-los-animales-como-seres-sintientes/" target="_blank" rel="noopener">https://www.infobae.com/mexico/2026/11/11/mexico-lidera-el-abandono-de-perros-y-gatos-en-america-latina-unam-pide-reconocer-a-los-animales-como-seres-sintientes/</a></li><li>Maldonado-Reséndiz, I. (UNAM). <em>¿Sienten los animales?</em> <a href="https://paginaspersonales.unam.mx/app/webroot/files/4308/Publica_20240702215253.pdf" target="_blank" rel="noopener">https://paginaspersonales.unam.mx/app/webroot/files/4308/Publica_20240702215253.pdf</a></li><li>Coordinación de Comunicación (C3-UNAM). <em>Seminario “Cuidados para la vida y el bien común”: bienestar animal y bioética.</em> <a href="https://www.c3.unam.mx/pdf/noticias/NOTICIA292.pdf" target="_blank" rel="noopener">https://www.c3.unam.mx/pdf/noticias/NOTICIA292.pdf</a></li><li>FAO. <em>Acción global sobre los servicios de polinización para una agricultura sostenible.</em> <a href="https://www.fao.org/pollination/about/es/" target="_blank" rel="noopener">https://www.fao.org/pollination/about/es/</a></li><li>Revista Elementos (BUAP, 2026). <em>Artículo sobre polinizadores y enemigos naturales de plagas.</em> <a href="https://elementos.buap.mx/directus/storage/uploads/00000013794.pdf" target="_blank" rel="noopener">https://elementos.buap.mx/directus/storage/uploads/00000013794.pdf</a></li><li>PNUMA (23 de noviembre de 2021). <em>Cómo reducir el impacto de los plásticos de un solo uso.</em> <a href="https://www.unep.org/es/noticias-y-reportajes/reportajes/como-reducir-el-impacto-de-los-plasticos-de-un-solo-uso" target="_blank" rel="noopener">https://www.unep.org/es/noticias-y-reportajes/reportajes/como-reducir-el-impacto-de-los-plasticos-de-un-solo-uso</a></li><li>PNUMA. <em>La ONU traza una hoja de ruta para solucionar la contaminación por plásticos.</em> <a href="https://www.unep.org/es/noticias-y-reportajes/comunicado-de-prensa/la-onu-traza-una-hoja-de-ruta-para-solucionar-la" target="_blank" rel="noopener">https://www.unep.org/es/noticias-y-reportajes/comunicado-de-prensa/la-onu-traza-una-hoja-de-ruta-para-solucionar-la</a></li><li>Naciones Unidas. <em>Objetivo 12: Producción y consumo responsables.</em> <a href="https://www.un.org/sustainabledevelopment/es/sustainable-consumption-production/" target="_blank" rel="noopener">https://www.un.org/sustainabledevelopment/es/sustainable-consumption-production/</a></li><li>UNESCO. <em>Conferencia Mundial sobre Educación para el Desarrollo Sostenible</em> (documento informativo, Ministerio de Educación de Colombia). <a href="https://www.mineducacion.gov.co/1780/articles-420940_recurso_32.pdf" target="_blank" rel="noopener">https://www.mineducacion.gov.co/1780/articles-420940_recurso_32.pdf</a></li></ul></div>
+<div class="u-pie">
+  <button class="btn btn-2" id="u4-ant" onclick="usal('u4',-1)">← Anterior</button>
+  <button class="btn btn-1" id="u4-sig" onclick="usal('u4',1)">Siguiente →</button>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PERFIL -->
+<section id="cuenta" class="oculto">
+  <div class="cab">
+    <h2 tabindex="-1">Crea tu perfil</h2>
+    <p>Escribe tu nombre para que aparezca en tu certificado. Tu perfil se guarda solo en este dispositivo, no necesitas contraseña.</p>
+  </div>
+  <div class="caja">
+    <form id="f-perfil" onsubmit="return guardarPerfil(event)">
+      <label>Nombre completo<input id="p-nombre" type="text" required maxlength="80" autocomplete="name" placeholder="Como quieres que aparezca en tu certificado"></label>
+      <label>¿Quién eres?
+        <select id="p-rol">
+          <option>Alumno o alumna</option>
+          <option>Maestro o maestra</option>
+          <option>Madre, padre o tutor</option>
+          <option>Solo estoy conociendo el curso</option>
+        </select>
+      </label>
+      <button class="btn btn-1" type="submit">Guardar mi perfil</button>
+    </form>
+    <p class="aviso oculto" id="p-listo" role="status"></p>
+    <p class="u-prog">Si cambias de dispositivo o borras los datos del navegador, tendrás que crear tu perfil otra vez.</p>
+  </div>
+  <div class="acciones">
+    <button class="btn btn-2" onclick="ir('bienvenida')">Volver al inicio</button>
+    <button class="btn btn-2 oculto" id="p-borrar" onclick="borrarPerfil()">Borrar mi perfil</button>
+  </div>
+</section>
+
+<!-- 5. CERTIFICADO -->
+<section id="certificado" class="oculto">
+  <div class="cab">
+    <h2 tabindex="-1">Tu certificado</h2>
+    <p id="c-msg"></p>
+  </div>
+  <ul class="filas" id="c-estado"></ul>
+  <p class="aviso oculto" id="c-aviso"></p>
+  <div class="acciones">
+    <button class="btn btn-1" id="c-btn" onclick="descargarCert()">Descargar mi certificado →</button>
+    <button class="btn btn-2" onclick="ir('cuenta')">Editar mi perfil</button>
+  </div>
+  <p class="u-prog">Al descargar se abre la ventana de impresión: elige “Guardar como PDF” como destino.</p>
+  <div id="diploma" aria-label="Vista del certificado">
+    <div class="d-borde">
+      <p class="d-estrella" aria-hidden="true">★</p>
+      <p class="d-sup">Certificado de conclusión de curso</p>
+      <p class="d-otorga">Se reconoce a</p>
+      <p class="d-nombre" id="d-nombre">Tu nombre</p>
+      <p class="d-texto">por concluir el curso</p>
+      <p class="d-curso">¡La asombrosa empatía digital!</p>
+      <p class="d-fecha" id="d-fecha"></p>
+      <div class="d-docentes"><strong>Docentes que realizamos este curso</strong><br>Daniela Navarro López · Marco Octavio Escamilla Rodríguez<br>Mariana Lara López · Patricia Yareli Díaz Figueroa</div>
+      <p class="d-aviso">Este documento es solo un reconocimiento de práctica escolar. No tiene validez oficial ni constituye una certificación real.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>¡La asombrosa empatía digital! Aprender, comprender y convivir.</footer>
+
+<script>
+var pantallas=["bienvenida","presentacion","unidades","unidad1","unidad2","unidad4","cuenta","certificado"];
+function ir(id){
+  pantallas.forEach(function(p){document.getElementById(p).classList.toggle("oculto",p!==id)});
+  document.querySelectorAll(".menu button").forEach(function(b){
+    if(b.dataset.ir===(/^unidad\d$/.test(id)?"unidades":id)){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}
+  });
+  window.scrollTo(0,0);
+  var t=document.querySelector("#"+id+" h1, #"+id+" h2");
+  if(t)t.focus({preventScroll:true});
+}
+function pestana(cual){
+  var entrar=cual==="entrar";
+  document.getElementById("f-entrar").classList.toggle("oculto",!entrar);
+  document.getElementById("f-crear").classList.toggle("oculto",entrar);
+  document.getElementById("t-entrar").setAttribute("aria-selected",entrar);
+  document.getElementById("t-crear").setAttribute("aria-selected",!entrar);
+  document.getElementById("msg").classList.add("oculto");
+}
+function enviar(e){
+  e.preventDefault();
+  document.getElementById("msg").classList.remove("oculto");
+  return false;
+}
+</script>
+<script>
+var VF=["Verdadero","Falso"];
+function op(q,o,c){return {t:"op",q:q,o:o,c:c}}
+function vf(q,ok){return {t:"op",q:q,o:VF,c:ok?0:1}}
+function mu(q,o,c){return {t:"mu",q:q,o:o,c:c}}
+var BIEN="¡Muy bien! Reconocer tus emociones, necesidades y características personales te permite comprenderte mejor y tomar decisiones que favorezcan tu bienestar.";
+var MAL="Revisa nuevamente el contenido de este tema. Recuerda que reconocer lo que sentimos, identificar nuestras necesidades y tratarnos con respeto son habilidades importantes para nuestro bienestar.";
+var ACT={
+ a1:{n:"Actividad 1. ¿Cuánto me conozco?",p:[
+  op("¿Qué es el autoconocimiento?",["La capacidad de conocer únicamente nuestros defectos.","La capacidad de reconocer y comprender nuestras características, emociones, habilidades e intereses.","La habilidad de comportarnos igual que las demás personas.","La capacidad de evitar pensar en nuestros sentimientos."],1),
+  op("¿Cuál de las siguientes opciones representa una fortaleza personal?",["Reconocer que podemos aprender de nuestros errores.","Evitar realizar actividades nuevas.","Culpar a otras personas cuando algo sale mal.","Pensar que nunca podemos mejorar."],0),
+  vf("Reconocer nuestras áreas de mejora significa aceptar que podemos aprender y desarrollar nuevas habilidades.",true),
+  op("Julián tiene facilidad para escuchar a las personas, pero le cuesta organizar su tiempo. ¿Cuál sería una forma adecuada de utilizar el autoconocimiento?",["Ignorar sus dificultades porque ya tiene una habilidad.","Compararse con las personas que organizan mejor su tiempo.","Reconocer su capacidad para escuchar y buscar estrategias para mejorar su organización.","Pensar que no tiene ninguna habilidad importante."],2),
+  vf("Nuestros intereses, valores, habilidades y características personales forman parte de nuestra identidad.",true)]},
+ a2:{n:"Actividad 2. Detective de emociones",p:[
+  op("Mariana estudió para un examen, pero obtuvo una calificación menor a la que esperaba. Se siente desanimada y tiene ganas de llorar. ¿Qué emoción podría estar experimentando principalmente?",["Alegría.","Tristeza.","Sorpresa.","Asco."],1),
+  op("Luis está a punto de exponer frente a su grupo. Siente que su corazón late rápidamente y sus manos están sudando. ¿Qué emoción podría estar experimentando?",["Miedo o nerviosismo.","Asco.","Alegría.","Tranquilidad."],0),
+  vf("Cuando sentimos enojo, nuestro cuerpo puede presentar tensión muscular, aumento del ritmo cardíaco o ganas de reaccionar rápidamente.",true),
+  mu("¿Cuáles de las siguientes opciones pueden ser señales de una emoción?",["Sentir tensión en los hombros.","Tener pensamientos de preocupación.","Experimentar cambios en nuestra respiración.","No experimentar ninguna reacción corporal o mental ante una situación."],[0,1,2]),
+  op("Dos amigas van a empezar una actividad nueva. Una se siente emocionada y la otra nerviosa. ¿Por qué pueden experimentar emociones diferentes ante la misma situación?",["Porque uno de ellos necesariamente está equivocado.","Porque todas las personas deben sentir lo mismo.","Porque las experiencias, pensamientos y percepciones personales influyen en las emociones.","Porque las emociones solamente dependen de lo que hacen otras personas."],2)]},
+ a3:{n:"Actividad 3. ¿Cómo lo expresarías?",p:[
+  op("Un compañero hizo un comentario que te hizo sentir triste. ¿Cuál sería una forma adecuada de expresar lo que sientes?",["Insultarlo para que se sienta igual que tú.","Ignorar todas tus emociones y fingir que no ocurrió nada.","Explicarle respetuosamente que su comentario te hizo sentir mal.","Hablar mal de él con todos tus compañeros."],2),
+  op("Estás muy enojado porque alguien tomó tus materiales sin pedir permiso. ¿Qué podrías hacer antes de responder?",["Gritar inmediatamente.","Golpear la mesa para demostrar tu enojo.","Tomarte un momento para calmarte y después comunicar lo que te molestó.","Destruir los materiales de la otra persona."],2),
+  vf("Expresar nuestras emociones de manera adecuada implica reconocer lo que sentimos y comunicarlo sin agredir a otras personas.",true),
+  op("¿Cuál de las siguientes frases representa una comunicación emocional respetuosa?",["“Nunca haces nada bien, me desesperas”.","“Me molestó que no me avisaras y me gustaría que la próxima vez me lo dijeras”.","“No me importa lo que pienses, cállate”.","“Si vuelves a hacerlo, te voy a hacer lo mismo”."],1),
+  vf("Cuando una persona siente tristeza, enojo o miedo, debe expresarlo siempre inmediatamente, aunque se encuentre muy alterada.",false)]}
+};
+var Q1=ACT.a1.p,Q2=ACT.a2.p,Q3=ACT.a3.p;
+ACT={
+ a1:{n:"Actividad 1. Me conozco y reconozco lo que siento",p:[Q1[0],Q1[2],Q1[3],Q2[0],Q2[1],Q2[3],Q2[4],Q3[1],Q3[3],Q3[4]]},
+ a2:{n:"Actividad 2. Me valoro, me cuido y pongo límites",p:[
+  op("¿Qué significa tener una autoestima saludable?",["Creer que nunca cometemos errores.","Reconocer nuestro valor y aceptar que podemos mejorar.","Pensar que somos superiores a los demás.","Evitar reconocer nuestras dificultades."],1),
+  op("¿Cuál de las siguientes frases representa una forma saludable de hablar contigo mismo?",["“Siempre hago todo mal y nunca voy a aprender”.","“No puedo equivocarme porque todos se burlarán”.","“Me equivoqué, pero puedo aprender y volver a intentarlo”.","“Soy mejor que todos y no necesito ayuda”."],2),
+  mu("¿Cuáles de las siguientes acciones son ejemplos de autocuidado?",["Dormir lo suficiente para descansar.","Pedir apoyo cuando nos sentimos abrumados.","Ignorar nuestras necesidades para complacer siempre a los demás.","Dedicar tiempo a actividades que favorezcan nuestro bienestar."],[0,1,3]),
+  vf("Cuidar nuestra salud emocional, descansar y reconocer nuestras necesidades son acciones que forman parte del autocuidado.",true),
+  op("Una mamá tiene muchos pendientes, se siente cansada y comienza a pensar que no podrá terminarlos. ¿Qué acción favorece su autocuidado?",["Desvelarse todos los días sin descansar.","Abandonar todas sus actividades.","Organizar sus pendientes, tomar descansos y pedir apoyo si lo necesita.","Ignorar su cansancio y continuar sin hacer pausas."],2),
+  op("Un compañero quiere abrazarte, pero tú no te sientes cómodo en ese momento. ¿Qué puedes hacer?",["Aceptar aunque no quieras, para evitar que se moleste.","Expresar respetuosamente que no deseas un abrazo.","Permitirlo porque los demás pueden decidir sobre tu cuerpo.","No decir nada y sentirte obligado."],1),
+  op("Un amigo publica una fotografía tuya sin pedirte permiso y te incomoda que otras personas la vean. ¿Qué límite puedes establecer?",["No importa, porque las fotografías siempre pueden compartirse.","Pedirle que elimine la fotografía y explicar que no autorizaste su publicación.","Publicar una fotografía de él para vengarte.","Evitar expresar lo que te incomoda."],1),
+  mu("¿Cuáles son ejemplos de límites personales saludables?",["Decir que no cuando una actividad nos hace sentir incómodos.","Pedir privacidad cuando necesitamos un espacio personal.","Aceptar todas las peticiones aunque afecten nuestro bienestar.","Expresar que necesitamos descansar antes de continuar una actividad."],[0,1,3]),
+  vf("Establecer límites personales significa que debemos dejar de respetar las necesidades y sentimientos de los demás.",false),
+  op("Un compañero de trabajo le pide a Rosa que haga también su parte del reporte. Ella está cansada y necesita terminar sus propios pendientes. ¿Cuál sería una respuesta adecuada?",["Aceptar y dejar de lado todas sus necesidades.","Enojarse y comenzar a insultar al compañero.","Explicar que no puede hacer su parte porque necesita atender sus propios pendientes.","Hacer el trabajo del compañero y después quejarse con los demás."],2)]},
+ fin:{n:"Evaluación final",p:[
+  op("¿Qué aspecto del autoconocimiento podría ayudar a Alex a comprender mejor lo que está viviendo?",["Ignorar sus características personales.","Reconocer sus emociones, necesidades, capacidades y dificultades.","Compararse con los compañeros que obtuvieron mejores resultados.","Evitar pensar en sus experiencias."],1),
+  mu("¿Cuáles son las emociones que Alex experimentó durante la situación descrita?",["Vergüenza.","Tristeza.","Enojo.","Alegría."],[0,1,2]),
+  op("Alex comienza a pensar: “No soy bueno para estudiar porque cometí un error”. ¿Cuál sería una forma más saludable de interpretar la situación?",["“Cometer errores significa que no tengo ninguna capacidad”.","“Todos son mejores que yo y nunca podré aprender”.","“Cometí un error, pero puedo aprender de él y mejorar”.","“No debo volver a participar en ninguna actividad”."],2),
+  op("¿Qué podría hacer Alex para expresar adecuadamente lo que sintió cuando sus compañeros se rieron?",["Insultarlos y hacer que se sientan mal.","Explicar respetuosamente que la situación le hizo sentir avergonzado y triste.","Amenazarlos para evitar que vuelva a suceder.","Fingir que no siente nada y acumular su molestia."],1),
+  vf("Reconocer que Alex está cansado y necesita descansar es una forma de identificar sus necesidades personales.",true),
+  op("¿Qué acción representa mejor el autocuidado en la situación de Alex?",["Continuar trabajando sin descansar, aunque se sienta agotado.","Abandonar todas sus responsabilidades.","Organizar sus pendientes, tomar un descanso y buscar apoyo si lo necesita.","Ignorar sus emociones y concentrarse únicamente en terminar."],2),
+  op("Alex desea ayudar a su amigo, pero necesita terminar sus propias tareas y descansar. ¿Cuál sería una forma saludable de establecer un límite?",["“No me importa lo que necesites, déjame en paz”.","“Claro, haré todo por ti aunque no pueda terminar mis trabajos”.","“Ahora necesito terminar mis tareas y descansar. No puedo ayudarte en este momento”.","“Si no haces tu tarea, ya no volveré a hablarte”."],2),
+  vf("Tener una autoestima saludable significa reconocer nuestro valor, aceptar que podemos cometer errores y comprender que podemos aprender de ellos.",true),
+  mu("¿Cuáles de las siguientes acciones ayudarían a Alex a cuidar su bienestar emocional?",["Reconocer lo que siente.","Hablar con una persona de confianza si necesita apoyo.","Pensar que sus emociones no son importantes.","Organizar sus actividades y procurar descansar."],[0,1,3]),
+  op("¿Cuál es el principal aprendizaje de esta unidad?",["Debemos evitar expresar nuestras emociones para no causar problemas.","Conocernos, reconocer nuestras emociones, valorar nuestras capacidades y atender nuestras necesidades nos ayuda a cuidar nuestro bienestar.","Para tener autoestima debemos ser mejores que los demás.","Las necesidades personales deben ignorarse para ayudar a otras personas."],1)]}
+};
+var ACT2={
+ a1:{n:"Actividad 1. ¿Qué es la empatía?",p:[
+  op("¿Cuál de estas frases describe mejor la empatía?",["Adivinar lo que otra persona siente sin preguntarle.","Reconocer y considerar lo que siente otra persona, sabiendo que es su experiencia y no la tuya.","Sentir exactamente lo mismo que los demás.","Estar siempre de acuerdo con lo que piensan los demás."],1),
+  op("Se te humedecen los ojos cuando un amigo llora. ¿Qué tipo de empatía es?",["Empatía cognitiva.","Empatía afectiva o emocional.","Preocupación empática.","Ninguna, es solo un reflejo."],1),
+  op("Quieres que tu vecino, que está pasando un mal momento, se sienta mejor, y le ofreces ayuda. ¿Qué tipo de empatía es?",["Empatía cognitiva.","Empatía afectiva.","Preocupación empática o compasiva.","Indiferencia."],2),
+  vf("Comprender por qué alguien piensa distinto significa que debo pensar igual que esa persona.",false),
+  op("Un papá ve que su hija llega seria y no saluda. ¿Cuál es un pensamiento con empatía?",["“Es una malcriada”.","“¿Qué le habrá pasado hoy? Quizá está preocupada o cansada”.","“Ya se le pasará, no me importa”.","“Seguro lo hace para molestarme”."],1)]},
+ a2:{n:"Actividad 2. Escucho y no juzgo",p:[
+  mu("¿Cuáles son prácticas de la escucha activa?",["Mirar a los ojos y mantener una postura abierta.","Dejar que la otra persona termine de hablar.","Parafrasear: “Si te entendí bien, te sentiste…”.","Revisar el celular mientras la otra persona habla."],[0,1,2]),
+  op("¿Cuál de estas respuestas NO es escucha activa?",["“¿Quieres que te escuche o que te ayude a buscar una solución?”.","“Tiene sentido que te sientas así”.","“Ya, no llores, no es para tanto”.","“Si te entendí bien, estás preocupado por el examen”."],2),
+  vf("Dos personas pueden vivir lo mismo y sentirlo diferente, y ambas tener razón desde su experiencia.",true),
+  op("¿Cuál es la “pregunta de oro” de Marshall Rosenberg antes de juzgar?",["¿Quién tuvo la culpa?","¿Qué necesidad no satisfecha hay detrás de este comportamiento?","¿Por qué siempre hace lo mismo?","¿Cómo puedo demostrar que tengo razón?"],1),
+  op("¿Cuál es el orden de los pasos para no juzgar rápido?",["Preguntar, juzgar, observar, respirar.","Pausa, observar, pensar otras explicaciones, preguntar.","Observar, reaccionar, justificarse, olvidar.","Pensar lo peor, confirmarlo, avisar a los demás, ignorar."],1)]},
+ fin:{n:"Evaluación final",p:[
+  op("¿Qué es la empatía?",["Estar de acuerdo con todos.","Reconocer, comprender y considerar las emociones y experiencias de otra persona.","Dar consejos de inmediato.","Sentir lástima por los demás."],1),
+  op("Entender lo que otra persona piensa y siente corresponde a la empatía…",["Cognitiva.","Afectiva.","Compasiva.","Digital."],0),
+  op("El comentario “Es un flojo” es un ejemplo de…",["Escucha activa.","Juicio apresurado.","Preocupación empática.","Toma de perspectiva."],1),
+  mu("¿Qué otras explicaciones podría haber para lo que le pasa a Iván?",["No entendió lo que debía hacer.","Tuvo un problema personal o de salud.","Tiene miedo de preguntar.","Seguro lo hace a propósito para fastidiar."],[0,1,2]),
+  op("¿Cuál sería una forma respetuosa de acercarse a Iván?",["“Todos notan que no haces nada”.","“Noté que has estado callado, ¿todo bien? ¿Te pasó algo?”.","“Si no mejoras, voy a avisar al jefe”.","No decirle nada y evitarlo."],1),
+  vf("Comprender a Iván significa estar de acuerdo con que no entregue su parte.",false),
+  op("Iván le cuenta a Camila lo que le pasa. ¿Cuál es una respuesta de escucha activa?",["“Eso no es nada, a mí me pasó peor”.","“Ya no te preocupes, no es para tanto”.","“Si te entendí bien, te sentiste agobiado y no supiste cómo pedir ayuda, ¿es así?”.","“Es que tú siempre exageras”."],2),
+  op("¿Cuál es una forma empática de reescribir el mensaje “Qué tonto, eso es fácil”?",["“Qué tonto, otra vez lo mismo”.","“A mí también me costó al principio, ¿te ayudo?”.","“Mejor no preguntes más”.","“Eso lo sabe cualquiera”."],1)]}
+};
+var ACT4={
+ a1:{n:"Actividad 1. Animales y vida silvestre",p:[
+  op("¿Qué significa que muchos animales sean seres sintientes?",["Que pueden sentir dolor, miedo, placer y alegría.","Que solo sienten cuando están con personas.","Que no necesitan cuidados.","Que se comportan igual que los humanos."],0),
+  mu("¿Qué incluye el bienestar animal?",["Que estén sanos.","Que tengan un lugar adecuado.","Que no vivan con miedo o estrés constante.","Solamente que tengan comida."],[0,1,2]),
+  vf("Un perro amarrado todo el día está bien si se ve tranquilo.",false),
+  op("Encuentras un nido con crías que parecen solas. ¿Qué es lo mejor que puedes hacer?",["Llevártelas a casa.","No tocarlas: muchas veces su mamá está cerca.","Moverlas a otro árbol.","Darles comida de tu casa."],1),
+  op("¿Por qué no es buena idea comprar loros, tortugas o iguanas silvestres como mascotas?",["Porque eso fomenta el tráfico ilegal de animales silvestres.","Porque comen mucho.","Porque hacen ruido.","Porque son caros."],0)]},
+ a2:{n:"Actividad 2. Cuido mi entorno y consumo con responsabilidad",p:[
+  op("¿En qué orden se aplican las 3R?",["Reciclar, reducir, reutilizar.","Reducir, reutilizar, reciclar.","Reutilizar, reciclar, reducir.","Comprar, tirar, reciclar."],1),
+  mu("¿Cuáles son acciones cotidianas para cuidar el medioambiente?",["Llevar tu termo o botella reutilizable.","Cerrar la llave mientras te cepillas los dientes.","Levantar tu basura y separar orgánico de inorgánico.","Usar plásticos de un solo uso siempre que se pueda."],[0,1,2]),
+  vf("Consumo responsable significa dejar de comprar por completo.",false),
+  op("¿Qué preguntas ayudan a consumir con responsabilidad antes de comprar?",["¿De verdad lo necesito? ¿Cuánto me va a durar? ¿Qué haré cuando ya no sirva?","¿Es lo más barato? ¿Lo tiene mi vecino?","¿Está de moda? ¿Sale en redes?","¿Cuánto puedo acumular?"],0),
+  op("Una persona compra una botella de agua todos los días. ¿Qué alternativa gasta menos y contamina menos?",["Comprar botellas más grandes.","Usar un termo o botella reutilizable.","Tirar las botellas en el campo.","Dejar de tomar agua."],1)]},
+ fin:{n:"Evaluación final",p:[
+  op("Si Lupe decide no hacer nada, ¿qué puede pasar con esa basura?",["Puede dañar las plantas y el suelo, y los animales pueden confundirla con comida.","Nada, porque el aire se la lleva lejos.","Se convierte sola en abono.","Ayuda a que crezcan las plantas."],0),
+  op("A Lupe le da pena que se burlen si levanta la basura. ¿Qué puede hacer?",["Invitar a otra persona: “¿Me ayudas a dejar limpio el patio?”.","Irse sin hacer nada.","Gritar: “Qué cochinos son todos”.","Levantarla y después quejarse con todos."],0),
+  op("Si Lupe quiere hacer una publicación sobre lo que pasó, ¿cuál sería la mejor?",["Publicar el video de quien tiró la basura para exhibirlo.","Compartir una invitación a cuidar el espacio, sin señalar ni burlarse de nadie.","Burlarse de quienes no ayudaron.","Grabar a un animal asustado para que se vea gracioso."],1),
+  vf("Pensar “a mí no me toca, yo no la tiré” ayuda a cuidar los espacios que compartimos.",false),
+  mu("¿Cuáles de estas acciones ayudan a reducir residuos?",["Llevar tu termo o botella reutilizable.","Usar las hojas por los dos lados.","Reparar algo antes de tirarlo.","Comprar y tirar sin pensar."],[0,1,2]),
+  op("¿Por qué es importante no tirar basura en ríos, bosques o playas?",["Porque muchos animales la confunden con comida y se enferman o mueren.","Porque se ve feo en las fotos.","Porque pesa mucho.","No es importante."],0),
+  op("¿Cuál frase funciona mejor para invitar a cuidar un espacio?",["“¿Me ayudas a dejar limpio el patio?”.","“Qué cochinos son todos”.","“Nadie hace nada”.","“Allá ellos”."],0),
+  vf("Cuidar a los animales incluye respetarlos aunque no nos gusten o nos den miedo.",true)]}
+};
+var LETRAS="ABCD";
+var UN={u1:{sec:"unidad1",a:ACT,t:9,k:"emp_u1",up:0,g:{}},u2:{sec:"unidad2",a:ACT2,t:9,k:"emp_u2",up:0,g:{}},u4:{sec:"unidad4",a:ACT4,t:9,k:"emp_u4",up:0,g:{}}};
+Object.keys(UN).forEach(function(u){try{UN[u].g=JSON.parse(localStorage.getItem(UN[u].k)||"{}")}catch(e){}});
+function guardar(u){try{localStorage.setItem(UN[u].k,JSON.stringify(UN[u].g))}catch(e){}}
+function el(u,s){return document.getElementById(u+"-"+s)}
+function dibujar(u,k){
+  var a=UN[u].a[k],s="";
+  a.p.forEach(function(p,i){
+    var tipo=p.t==="mu"?"checkbox":"radio",vfq=p.o===VF;
+    s+='<fieldset class="preg"><legend>Pregunta '+(i+1)+'. '+p.q+(p.t==="mu"?'<small>Selecciona todas las respuestas correctas.</small>':'')+'</legend>';
+    p.o.forEach(function(o,j){
+      s+='<label class="opc"><input type="'+tipo+'" name="'+u+k+i+'" value="'+j+'"><span>'+(vfq?'':LETRAS[j]+') ')+o+'</span></label>';
+    });
+    s+='<div class="fb oculto" role="status"></div></fieldset>';
+  });
+  s+='<button class="btn btn-1" onclick="calificar(\''+u+'\',\''+k+'\')">Calificar</button><div class="res oculto" role="status"></div>';
+  el(u,"act-"+k).innerHTML=s;
+}
+function calificar(u,k){
+  var box=el(u,"act-"+k),a=UN[u].a[k],g=UN[u].g,bien=0,sin=false;
+  var fs=box.querySelectorAll(".preg"),sel=[];
+  a.p.forEach(function(p,i){
+    var v=[].slice.call(fs[i].querySelectorAll("input:checked")).map(function(x){return +x.value});
+    if(!v.length)sin=true;sel.push(v);
+  });
+  var res=box.querySelector(".res");
+  if(sin){res.className="res";res.innerHTML="<p>Responde todas las preguntas antes de calificar.</p>";return}
+  a.p.forEach(function(p,i){
+    var c=[].concat(p.c),v=sel[i];
+    var ok=v.length===c.length&&v.every(function(x){return c.indexOf(x)>-1});
+    if(ok)bien++;
+    fs[i].querySelectorAll(".opc").forEach(function(l,j){
+      l.querySelector("input").disabled=true;
+      if(c.indexOf(j)>-1)l.classList.add("ok");else if(v.indexOf(j)>-1)l.classList.add("mal");
+    });
+    var fb=fs[i].querySelector(".fb");
+    fb.className="fb "+(ok?"ok":"mal");
+    fb.innerHTML=ok?BIEN:MAL+"<br><strong>Respuesta correcta:</strong> "+c.map(function(j){return p.o[j]}).join(" / ");
+  });
+  var pts=Math.round(bien*100/a.p.length);
+  if(g[k]===undefined||pts>g[k])g[k]=pts;
+  guardar(u);
+  res.className="res";
+  res.innerHTML='<div class="pts">'+pts+' de 100</div><p>'+bien+' de '+a.p.length+' respuestas correctas. Tu mejor calificación: '+g[k]+'.</p><button class="btn btn-2" onclick="dibujar(\''+u+'\',\''+k+'\');actualizar(\''+u+'\')">Intentar de nuevo</button>';
+  actualizar(u);
+  res.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function actualizar(u){
+  var A=UN[u].a,g=UN[u].g,ks=Object.keys(A),hechas=0,suma=0,f="";
+  ks.forEach(function(k){
+    var d=g[k]!==undefined;
+    if(d){hechas++;suma+=g[k]}
+    el(u,"b-"+k).textContent=d?g[k]:"";
+    f+='<li><span>'+A[k].n+'</span><strong>'+(d?g[k]+' / 100':'Pendiente')+'</strong></li>';
+  });
+  el(u,"filas").innerHTML=f;
+  el(u,"ubarra").style.width=(hechas*100/ks.length)+"%";
+  el(u,"uprog").textContent=hechas+" de "+ks.length+" actividades realizadas";
+  el(u,"resumen").innerHTML=hechas?'<div class="pts">'+Math.round(suma/hechas)+' de 100</div><p>Promedio de las actividades que has realizado.</p>':'<p>Aún no has realizado actividades. ¡Anímate a empezar!</p>';
+}
+function uir(u,n){
+  var U=UN[u];
+  if(n<0||n>=U.t)return;
+  U.up=n;
+  for(var i=0;i<U.t;i++){el(u,"up-"+i).classList.toggle("oculto",i!==n)}
+  document.querySelectorAll("#"+U.sec+" .u-nav button").forEach(function(b){b.setAttribute("aria-current",+b.dataset.n===n)});
+  el(u,"ant").classList.toggle("oculto",n===0);
+  el(u,"sig").classList.toggle("oculto",n===U.t-1);
+  window.scrollTo(0,0);
+}
+function usal(u,d){uir(u,UN[u].up+d)}
+Object.keys(UN).forEach(function(u){
+  Object.keys(UN[u].a).forEach(function(k){dibujar(u,k)});
+  actualizar(u);uir(u,0);
+});
+</script>
+<script>
+/* ===== Perfil y certificado =====
+   MODO_PRUEBA=true: el certificado está abierto para probarlo.
+   Cuando estén las 5 unidades, cámbialo a false para que se desbloquee solo al terminar todo. */
+var MODO_PRUEBA=true;
+var NOTA_MINIMA=70;
+var REQUERIDAS=["u1","u2","u3","u4","u5"];
+var NOMBRES={u1:"Unidad 1. Yo también importo",u2:"Unidad 2. Ponte en mis zapatos",u3:"Unidad 3. Lo que hacemos deja huella",u4:"Unidad 4. Un mundo que siente",u5:"Unidad 5. Hagamos comunidad"};
+function leerPerfil(){try{return JSON.parse(localStorage.getItem("emp_perfil")||"null")}catch(e){return null}}
+function refrescarPerfil(){
+  var p=leerPerfil();
+  document.querySelector(".menu .cuenta").textContent=p?"Hola, "+p.nombre:"Crear perfil";
+  document.getElementById("p-borrar").classList.toggle("oculto",!p);
+  if(p){document.getElementById("p-nombre").value=p.nombre;document.getElementById("p-rol").value=p.rol}
+}
+function guardarPerfil(e){
+  e.preventDefault();
+  var n=document.getElementById("p-nombre").value.replace(/\s+/g," ").trim();
+  if(!n)return false;
+  try{localStorage.setItem("emp_perfil",JSON.stringify({nombre:n,rol:document.getElementById("p-rol").value}))}catch(x){}
+  refrescarPerfil();
+  var m=document.getElementById("p-listo");
+  m.textContent="Listo, "+n+". Tu perfil quedó guardado en este dispositivo y tu nombre saldrá en tu certificado.";
+  m.classList.remove("oculto");
+  return false;
+}
+function borrarPerfil(){
+  if(!confirm("¿Seguro que quieres borrar tu perfil de este dispositivo?"))return;
+  try{localStorage.removeItem("emp_perfil")}catch(x){}
+  document.getElementById("f-perfil").reset();
+  document.getElementById("p-listo").classList.add("oculto");
+  refrescarPerfil();
+}
+function estadoUnidad(u){
+  if(!UN[u])return "Pendiente";
+  var g=UN[u].g;
+  return Object.keys(UN[u].a).every(function(k){return g[k]!==undefined&&g[k]>=NOTA_MINIMA})?"Completa":"Pendiente";
+}
+function cursoCompleto(){return REQUERIDAS.every(function(u){return estadoUnidad(u)==="Completa"})}
+function actualizarCert(){
+  var p=leerPerfil(),libre=MODO_PRUEBA||cursoCompleto(),f="";
+  REQUERIDAS.forEach(function(u){f+='<li><span>'+NOMBRES[u]+'</span><strong>'+estadoUnidad(u)+'</strong></li>'});
+  document.getElementById("c-estado").innerHTML=f;
+  document.getElementById("d-nombre").textContent=p?p.nombre:"Tu nombre";
+  document.getElementById("d-fecha").textContent=new Date().toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
+  var av=document.getElementById("c-aviso");
+  if(MODO_PRUEBA){av.classList.add("oculto")}
+  else if(!libre){av.textContent="Completa las actividades y evaluaciones de todas las unidades con al menos "+NOMBRE_MIN()+" para desbloquear tu certificado.";av.classList.remove("oculto")}
+  else av.classList.add("oculto");
+  document.getElementById("c-msg").textContent=!p?"Primero crea tu perfil para que tu nombre aparezca en el certificado.":(libre?"Así se verá tu certificado.":"Aún no está disponible.");
+  var b=document.getElementById("c-btn");
+  b.disabled=!(p&&libre);b.style.opacity=b.disabled?".5":"1";
+  document.getElementById("diploma").classList.toggle("oculto",!(p&&libre));
+}
+function NOMBRE_MIN(){return NOTA_MINIMA}
+function descargarCert(){
+  var p=leerPerfil();
+  if(!p||!(MODO_PRUEBA||cursoCompleto()))return;
+  var t=document.title;document.title="Certificado - "+p.nombre;
+  window.print();document.title=t;
+}
+var _ir=ir;
+ir=function(id){_ir(id);if(id==="certificado")actualizarCert();if(id==="cuenta")refrescarPerfil()};
+refrescarPerfil();
+</script>
+</body>
+</html>
